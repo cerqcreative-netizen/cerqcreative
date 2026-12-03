@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040822">
+<meta name="description" content="Cerq Creative: social media, marketing e design para redes sociais.">
 <title>Cerq Creative</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +64,7 @@ main, header, footer { position: relative; z-index: 1; }
 
 /* ---------- nav ---------- */
 .nav {
-  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 5;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5; padding-top: env(safe-area-inset-top, 0px);
   transition: background 0.3s ease, border-color 0.3s ease;
   border-bottom: 1px solid transparent;
 }
@@ -69,6 +76,11 @@ main, header, footer { position: relative; z-index: 1; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; font-weight: 500; }
 .nav-links a { text-decoration: none; color: var(--muted); transition: color 0.2s; }
 .nav-links a:hover { color: var(--white); }
+.menu-btn { display: none; place-content: center; gap: 5px; width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: rgba(10, 20, 64, 0.7); cursor: pointer; padding: 0; }
+.menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--white); transition: transform 0.25s ease, opacity 0.2s ease; }
+.nav.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.open .menu-btn span:nth-child(2) { opacity: 0; }
+.nav.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px; justify-content: center;
@@ -226,7 +238,21 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   .step h3 { margin-top: 14px; }
   .step p { grid-column: 2; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .nav-links { display: none; }
+  .nav .wrap { gap: 12px; }
+  .nav .btn-sm { margin-left: auto; }
+  .brand span, .nav .btn-sm { white-space: nowrap; }
+  .menu-btn { display: grid; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+    padding: 8px var(--gutter-r) 18px var(--gutter-l); background: rgba(4, 8, 34, 0.96);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+  .nav.open .nav-links { opacity: 1; visibility: visible; transform: none; }
+  .nav.open { background: rgba(4, 8, 34, 0.96); border-color: var(--line); }
+  .nav-links li { border-bottom: 1px solid var(--line); }
+  .nav-links li:last-child { border-bottom: 0; }
+  .nav-links a { display: block; padding: 16px 4px; font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--white); }
 }
 @media (max-width: 760px) {
   .hero { align-items: flex-end; }
@@ -241,6 +267,26 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   .row2 { grid-template-columns: 1fr; }
   .gallery img { height: 300px; }
   .brand small { display: none; }
+  .btn:not(.btn-sm) { min-height: 48px; }
+}
+@media (max-width: 400px) {
+  h1 { font-size: 35px; }
+  h2 { font-size: 27px; }
+  .manifesto p { font-size: 25px; }
+  .nav .wrap { gap: 8px; }
+  .brand { gap: 8px; font-size: 13px; letter-spacing: 0; }
+  .brand svg { width: 32px; height: 32px; }
+  .nav .btn-sm { padding: 10px 12px; font-size: 12.5px; }
+  .menu-btn { width: 42px; height: 42px; }
+  .svc { padding: 22px; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 12px; }
+  .brand svg { width: 30px; height: 30px; }
+  .nav .btn-sm { padding: 9px 10px; font-size: 12px; }
+}
+@media (max-width: 345px) {
+  .brand span { display: none; }
 }
 
 /* ---------- vitrine com celular 3D ---------- */
@@ -373,6 +419,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   html { scroll-behavior: auto; }
 }
 </style>
+</head>
+<body>
 
 <!-- SVG reutilizável da logo -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -415,13 +463,14 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#logo"/></svg>
       <span>Cerq Creative<small>social · marketing · design</small></span>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#processo">Como trabalhamos</a></li>
       <li><a href="#trabalhos">Trabalhos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn btn-primary btn-sm" href="#contato">Fale com a gente</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -845,7 +894,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     const prog = cl((h * 0.7 - prr.top) / (prr.height * 0.9));
     pr.style.setProperty('--prog', prog.toFixed(3));
     pr.querySelectorAll('.step').forEach((st, i, all) => st.classList.toggle('on', prog >= i / (all.length - 1) - 0.02));
-    const d = cl((y - h * 0.35) / (h * 0.8)) * 0.42 * (1 - vis * 0.9);
+    const d = cl((y - h * 0.35) / (h * 0.8)) * (innerWidth < 760 ? 0.6 : 0.42) * (1 - vis * 0.9);
     document.documentElement.style.setProperty('--dim', d.toFixed(3));
   }
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
@@ -1241,7 +1290,7 @@ function start() {
     const baseS = mobile ? 0.72 : 1;
     world.position.x = lerp(baseX, mobile ? 0 : 2.6, k);
     world.position.y = lerp(baseY, mobile ? 0.6 : 0, k);
-    world.scale.setScalar(lerp(baseS, mobile ? 0.6 : 0.8, k) * (0.82 + 0.18 * L + burst * 0.08));
+    world.scale.setScalar(lerp(baseS, mobile ? 0.5 : 0.8, k) * (0.82 + 0.18 * L + burst * 0.08));
 
     if (!ctl.lDrag) { ctl.lY += ctl.lVel * dt; ctl.lVel *= Math.pow(0.12, dt); }
     logo.rotation.y = Math.sin(t * 0.45) * 0.4 + sp * 1.6 + mouse.sx * 0.35 + charge * 0.8 + (1 - L) * Math.PI * 1.2 + ctl.lY;
@@ -1252,7 +1301,7 @@ function start() {
     dots.forEach((m, i) => { m.position.y = m.userData.base.y + Math.sin(t * 1.4 + i * 2) * 0.05; m.position.x = m.userData.base.x + Math.cos(t * 1.1 + i) * 0.03; });
     starMat.emissiveIntensity = (1.8 + Math.sin(t * 2.2) * 0.35) * (0.35 + 0.65 * L) + charge * (isLit ? 0 : 3) + burst * 4;
 
-    const R = lerp(2.35, 3.4, k);
+    const R = mobile ? lerp(1.8, 2.3, k) : lerp(2.35, 3.4, k);
     orbit.rotation.y = t * 0.12 + sp * 0.9;
     const cardFade = 1 - Math.min(Math.max((sp - 0.55) / 0.5, 0), 1);
     orbit.visible = cardFade > 0.01;
@@ -1320,3 +1369,15 @@ function start() {
   requestAnimationFrame(() => { document.documentElement.classList.add('gl-ready'); frame(); });
 }
 </script>
+<script>
+(() => {
+  const nav = document.getElementById('nav'), btn = document.getElementById('menu-btn');
+  const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', () => { if (innerWidth > 960) set(false); });
+})();
+</script>
+</body>
+</html>
