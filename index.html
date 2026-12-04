@@ -660,7 +660,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
         </div>
         <ul class="contact-list">
           <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></span><div><div class="lbl">Instagram</div><div class="val"><a href="https://instagram.com/cerrqcriative" target="_blank" rel="noopener">@cerrqcriative</a></div></div></li>
-          <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 1.8 3.8 4 4.6l1.2-1.1 2 1-.6 1.8c-3.6.2-7.3-3.5-7.2-7.2L10.2 8l1 2z"/></svg></span><div><div class="lbl">WhatsApp</div><div class="val"><a href="https://wa.me/5574999978119" target="_blank" rel="noopener">+55 74 99997-8119</a></div></div></li>
+          <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 1.8 3.8 4 4.6l1.2-1.1 2 1-.6 1.8c-3.6.2-7.3-3.5-7.2-7.2L10.2 8l1 2z"/></svg></span><div><div class="lbl">WhatsApp</div><div class="val"><a href="https://wa.me/5571997379082" target="_blank" rel="noopener">+55 71 99737-9082</a></div></div></li>
           <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><div class="lbl">E-mail</div><div class="val"><span id="email-txt">cerqcreative@gmail.com</span> <button type="button" class="copy" id="copy-email">Copiar</button></div></div></li>
         </ul>
       </div>
@@ -683,7 +683,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
           </select>
         </div>
         <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="Conte sobre a sua empresa e o que você quer alcançar"></textarea></div>
-        <a class="btn btn-primary" id="wa-go" href="https://wa.me/5574999978119" target="_blank" rel="noopener">Falar agora no WhatsApp
+        <a class="btn btn-primary" id="wa-go" href="https://wa.me/5571997379082" target="_blank" rel="noopener">Falar agora no WhatsApp
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="form-note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Você vai direto para a conversa com a Cerq Creative.</p>
         <p class="form-status" id="form-status" role="status"></p>
@@ -940,7 +940,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   function syncLink() {
     const nome = val('f-nome'), emp = val('f-empresa'), svc = val('f-servico'), msg = val('f-msg');
     const txt = `Olá, Cerq Creative! Meu nome é ${nome || '...'}${emp ? ', da ' + emp : ''}. Tenho interesse em: ${svc}.${msg ? '\n\n' + msg : ''}`;
-    go.href = 'https://wa.me/5574999978119?text=' + encodeURIComponent(txt);
+    go.href = 'https://wa.me/5571997379082?text=' + encodeURIComponent(txt);
   }
   form.addEventListener('input', syncLink); form.addEventListener('change', syncLink); syncLink();
   go.addEventListener('click', e => {
