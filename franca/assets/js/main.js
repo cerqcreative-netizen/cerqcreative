@@ -94,6 +94,65 @@
   $('#sysNext').addEventListener('click', () => showPart(pi + 1));
   showPart(0, false);
 
+  /* ---------- Galeria (fotos reais da França) com visualizador ---------- */
+  const fotos = [
+    { s: 'fachada-2', c: 'Fachada da França Ar Condicionado', k: 'g-big' },
+    { s: 'oficina', c: 'Caminhões em atendimento na oficina', k: 'g-tall' },
+    { s: 'mural', c: 'Mural “Ame a vida”, de @RafaMarques.art', k: 'g-tall' },
+    { s: 'fachada-3', c: 'Fachada e área coberta' },
+    { s: 'fachada-1', c: 'Área de atendimento coberta' },
+    { s: 'fachada-4', c: 'Fachada ao lado do mural' },
+    { s: 'fachada-5', c: 'Entrada para clientes' }
+  ];
+  const gal = $('#gal');
+  gal.innerHTML = fotos.map((f, i) => `<button type="button" class="reveal ${f.k || ''}" data-i="${i}" data-cap="${f.c}" aria-label="Ampliar foto: ${f.c}"><img src="assets/img/foto-${f.s}-p.webp" alt="${f.c}" loading="lazy"></button>`).join('');
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbFig = $('#lbFig');
+  let li = 0, lastFocus = null, sx = null, moved = false;
+  const lbShow = i => {
+    li = (i + fotos.length) % fotos.length;
+    lbFig.classList.remove('zoom');
+    lbImg.src = `assets/img/foto-${fotos[li].s}.webp`; lbImg.alt = fotos[li].c;
+    $('#lbCap').textContent = fotos[li].c;
+    $('#lbCount').textContent = `${li + 1} / ${fotos.length}`;
+  };
+  const lbOpen = i => {
+    lastFocus = document.activeElement; lbShow(i);
+    lb.hidden = false; requestAnimationFrame(() => lb.classList.add('show'));
+    document.body.style.overflow = 'hidden'; $('#lbClose').focus();
+  };
+  const lbClose = () => {
+    lb.classList.remove('show'); document.body.style.overflow = '';
+    setTimeout(() => { lb.hidden = true; }, reduce ? 0 : 250);
+    lastFocus?.focus();
+  };
+  gal.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) lbOpen(+b.dataset.i); });
+  $('#lbClose').addEventListener('click', lbClose);
+  $('#lbPrev').addEventListener('click', () => lbShow(li - 1));
+  $('#lbNext').addEventListener('click', () => lbShow(li + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowRight') lbShow(li + 1);
+    if (e.key === 'ArrowLeft') lbShow(li - 1);
+    if (e.key === 'Tab') {
+      const f = $$('button', lb); const a = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  const setOrigin = e => {
+    const r = lbImg.getBoundingClientRect();
+    lbImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  };
+  lbImg.addEventListener('click', e => { if (moved) return; setOrigin(e); lbFig.classList.toggle('zoom'); });
+  lbImg.addEventListener('pointermove', e => { if (lbFig.classList.contains('zoom')) setOrigin(e); });
+  lbFig.addEventListener('pointerdown', e => { sx = e.clientX; moved = false; });
+  lbFig.addEventListener('pointerup', e => {
+    if (sx === null || lbFig.classList.contains('zoom')) { sx = null; return; }
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) { moved = true; lbShow(li + (dx < 0 ? 1 : -1)); setTimeout(() => { moved = false; }, 50); }
+  });
+
   /* ---------- Painel do topo: velocímetro, A/C e velocidade da estrada ---------- */
   const ticks = $('#ticks');
   let tk = '';

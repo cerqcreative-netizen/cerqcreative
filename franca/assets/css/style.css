@@ -345,6 +345,29 @@ button{font:inherit}
 .plate p{margin-top:8px;color:#cfdaf5}
 @media (max-width:860px){.trip__list{grid-template-columns:1fr}}
 
+/* ===== Galeria ===== */
+.gallery{background:var(--paper)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:10px}
+.gal button{position:relative;padding:0;border:0;cursor:zoom-in;overflow:hidden;border-radius:var(--r);background:var(--con)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gal button:hover img{transform:scale(1.05)}
+.gal button::after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(0deg,rgba(16,19,24,.85),transparent);color:#fff;font:600 15px/1.2 var(--ff-l);letter-spacing:.05em;text-transform:uppercase;text-align:left;transform:translateY(100%);transition:transform .3s}
+.gal button:hover::after,.gal button:focus-visible::after{transform:none}
+.gal .g-big{grid-column:span 2;grid-row:span 2}.gal .g-tall{grid-row:span 2}
+@media (max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal .g-big{grid-column:span 2;grid-row:span 2}.gal button::after{transform:none;font-size:13px;padding-top:22px}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,12,16,.96);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:60px max(2vw,10px) 50px;opacity:0;transition:opacity .25s}
+.lb.show{opacity:1}
+.lb[hidden]{display:none}
+.lb__fig{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;touch-action:pan-y}
+.lb__fig img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;cursor:zoom-in;transition:transform .3s;user-select:none}
+.lb__fig.zoom img{transform:scale(2);cursor:zoom-out;transition:none}
+.lb__fig figcaption{color:#e9edf2;font:600 17px/1.3 var(--ff-l);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.lb .sq{background:#1e232a;border-color:#3a414b;color:#fff}
+.lb .sq:hover{background:var(--blue);border-color:var(--blue)}
+.lb__x{position:absolute;top:12px;right:12px}
+.lb__count{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#8b939f;font:600 15px var(--ff-l);letter-spacing:.12em}
+@media (max-width:600px){.lb{grid-template-columns:1fr;padding:60px 8px 80px}.lb__nav{position:absolute;bottom:12px}.lb__prev{left:12px}.lb__next{right:12px}}
+
 /* ===== Unidades: pórtico de rodovia ===== */
 .units{background:#fff}
 .gantry{position:relative;padding-top:34px}

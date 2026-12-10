@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>França Ar Condicionado para Caminhões</title>
-<meta name="claude:search" content="Site da França Ar Condicionado para Caminhões, oficina de ar-condicionado de caminhão em Feira de Santana e Santo Estêvão, na BR-116. Abre com uma foto cinematográfica em camadas de profundidade de um caminhão com a marca da França ao pôr do sol, painel de instrumentos, serviços, diagrama interativo do sistema de ar, unidades em placas de rodovia e pedido de orçamento pelo WhatsApp. Visual industrial em azul, branco, vermelho e aço.">
+<meta name="claude:search" content="Site da França Ar Condicionado para Caminhões, oficina de ar-condicionado de caminhão em Feira de Santana e Santo Estêvão, na BR-116. Abre com uma foto cinematográfica em camadas de profundidade de um caminhão com a marca da França ao pôr do sol, painel de instrumentos, serviços, diagrama interativo do sistema de ar, galeria com fotos reais da oficina, unidades em placas de rodovia e pedido de orçamento pelo WhatsApp. Visual industrial em azul, branco, vermelho e aço.">
 <meta name="description" content="Ar-condicionado para caminhões em Feira de Santana e Santo Estêvão (BA): troca de compressor, higienização, troca de conjunto, instalação, manutenção preventiva, conserto, carga de gás e ar elétrico. Orçamento pelo WhatsApp (75) 98347-9771.">
 <meta name="theme-color" content="#101318">
 <meta property="og:type" content="website">
@@ -46,6 +46,7 @@
     <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></symbol>
     <symbol id="i-ig" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/></g><circle cx="23" cy="9" r="1.6" fill="currentColor"/></symbol>
     <symbol id="i-pin" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M16 29s9-8.4 9-15.5a9 9 0 0 0-18 0C7 20.6 16 29 16 29z"/><circle cx="16" cy="13.5" r="3.2"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
 
   </defs>
@@ -63,6 +64,7 @@
       <a href="#sistema">Como funciona</a>
       <a href="#frotas">Frotas</a>
       <a href="#diferenciais">Diferenciais</a>
+      <a href="#galeria">Galeria</a>
       <a href="#unidades">Unidades</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -281,6 +283,21 @@
   </div>
 </section>
 
+<!-- ============ GALERIA ============ -->
+<section class="band gallery" id="galeria" aria-labelledby="gal-t">
+  <div class="wrap">
+    <div class="head head--row reveal">
+      <div>
+        <p class="eyebrow">Galeria</p>
+        <h2 id="gal-t">Conheça a França por dentro</h2>
+        <p class="head__sub">Fotos da nossa estrutura: fachada, área coberta para os caminhões e a oficina em dia de trabalho.</p>
+      </div>
+      <p class="note">Toque nas fotos para ampliar.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
 <!-- ============ UNIDADES ============ -->
 <section class="band units" id="unidades" aria-labelledby="units-t">
   <div class="wrap">
@@ -369,6 +386,15 @@
 <a class="wa-float" href="https://wa.me/5575983479771?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20para%20o%20ar-condicionado%20do%20meu%20caminh%C3%A3o." target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">
   <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Orçamento</span>
 </a>
+
+<!-- visualizador da galeria -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="lb__x sq" type="button" id="lbClose" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button class="lb__nav lb__prev sq" type="button" id="lbPrev" aria-label="Foto anterior"><svg class="ico flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <figure class="lb__fig" id="lbFig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb__nav lb__next sq" type="button" id="lbNext" aria-label="Próxima foto"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <p class="lb__count" id="lbCount"></p>
+</div>
 
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/hero-fx.js" defer></script>
