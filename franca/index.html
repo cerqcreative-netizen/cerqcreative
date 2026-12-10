@@ -83,9 +83,10 @@
 <section class="hero hero--real" id="inicio" aria-labelledby="hero-t">
   <div class="hero__stage" aria-hidden="true">
     <div class="plx" id="plx">
-      <picture class="plx__l plx__photo"><source media="(max-width: 900px)" srcset="assets/img/hero-foto-m.webp"><img src="assets/img/hero-foto.webp" width="2400" height="1600" alt="Caminhão Scania branco rodando numa rodovia do cerrado em dia de sol" fetchpriority="high"></picture>
+      <picture class="plx__l plx__photo"><source media="(max-width: 900px)" srcset="assets/img/hero-foto-m.webp"><img src="assets/img/hero-foto.webp" srcset="assets/img/hero-foto.webp 1920w, assets/img/hero-foto-xl.webp 3000w" sizes="100vw" width="3000" height="2000" alt="Caminhão Scania branco rodando numa rodovia do cerrado em dia de sol" fetchpriority="high"></picture>
     </div>
     <div class="hero__fx"></div>
+    <canvas class="hero__light" id="heroLight"></canvas>
     <div class="hero__bars"><i></i><i></i></div>
   </div>
   <div class="hero__grid">
@@ -417,5 +418,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/hero-light.js" defer></script>
 </body>
 </html>

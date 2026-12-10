@@ -463,7 +463,9 @@ button{font:inherit}
 /* ===== Topo com foto real (caminhão à esquerda, texto à direita) ===== */
 .hero--real .plx{background:#0e3a66}
 .hero--real .plx__photo{inset:0}
-.hero--real .plx__photo img{object-position:18% 70%}
+.hero--real .plx__photo img{object-position:18% 70%;filter:contrast(1.06) saturate(1.05)}
+.hero__light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hero--real .plx::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 40% 60%,transparent 55%,rgba(4,10,24,.45) 100%)}
 .js .hero--real .plx__l{animation:dollyReal 9s cubic-bezier(.16,.8,.2,1) both}
 @keyframes dollyReal{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero--real .hero__fx{background:linear-gradient(270deg,rgba(7,18,40,.86) 0%,rgba(7,18,40,.62) 36%,rgba(7,18,40,0) 62%),linear-gradient(0deg,rgba(8,10,14,.85) 0%,rgba(8,10,14,0) 26%)}
