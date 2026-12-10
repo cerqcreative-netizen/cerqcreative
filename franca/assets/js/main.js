@@ -10,7 +10,7 @@
   const servicos = [
     { t: 'Troca de compressor', d: 'Barulho no compressor ou ar que não gela? A troca devolve a força do sistema.', top: true, m: 'Rotação',
       i: ic('<circle cx="32" cy="32" r="27"/><g class="mv-spin mv-spin--fast"><circle cx="32" cy="32" r="15"/><path d="M32 17v30M17 32h30M21.4 21.4l21.2 21.2M42.6 21.4L21.4 42.6"/></g><circle cx="32" cy="32" r="4.5" fill="currentColor"/>') },
-    { t: 'Higienização', d: 'Tira a sujeira acumulada no sistema e o cheiro ruim que fica na cabine.', top: true, m: 'Limpeza',
+    { t: 'Higienização', d: 'Remove a sujeira acumulada no sistema e o cheiro ruim que fica na cabine.', top: true, m: 'Limpeza',
       i: ic('<path d="M18 27h18l3 31H15z"/><path d="M22 27v-9h12l7 5h6"/><path d="M24 40h8"/><circle class="mv-drop" cx="52" cy="30" r="2.6" fill="currentColor" stroke="none"/><circle class="mv-drop" cx="57" cy="36" r="2.6" fill="currentColor" stroke="none"/><circle class="mv-drop" cx="50" cy="40" r="2.6" fill="currentColor" stroke="none"/>') },
     { t: 'Troca de conjunto', d: 'Substituição completa do conjunto do ar-condicionado do caminhão.', top: true, m: 'Conjunto',
       i: ic('<rect x="5" y="14" width="54" height="36" rx="3"/><g class="mv-spin"><circle cx="22" cy="32" r="11"/><path d="M22 21v22M11 32h22"/></g><path d="M40 24h13M40 32h13M40 40h13"/>') },
@@ -41,9 +41,9 @@
       i: '<path d="M41 7a13 13 0 0 0-12 17.5L9 44.5l10 10 20-20A13 13 0 0 0 56 22.5l-8 8-9-2-2-9 8-8z"/>' },
     { t: 'Preço justo', d: 'Orçamento claro pelo WhatsApp, para você saber o que vai ser feito.', c: '#4fd18b',
       i: '<path d="M8 30L30 8h24v24L32 54z"/><circle cx="44" cy="18" r="4"/>' },
-    { t: 'Peças de qualidade', d: 'Peças boas para o conserto durar e o ar seguir gelando.', c: '#f2b134',
+    { t: 'Peças de qualidade', d: 'Peças de boa procedência, para o conserto durar e o ar continuar gelando.', c: '#f2b134',
       i: '<circle cx="32" cy="32" r="9"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/>' },
-    { t: 'Equipe especializada', d: 'Gente que entende de ar de caminhão cuidando do seu.', c: '#6fa0ff',
+    { t: 'Equipe especializada', d: 'Profissionais que entendem de ar de caminhão cuidando do seu.', c: '#6fa0ff',
       i: '<circle cx="24" cy="20" r="8"/><path d="M8 52c0-10 7-16 16-16s16 6 16 16"/><circle cx="44" cy="22" r="6"/><path d="M42 36c9 0 14 6 14 14"/>' },
     { t: 'Atendimento', d: 'Conversa direta, sem enrolação, do primeiro contato à entrega.', c: '#4fd18b',
       i: '<path d="M8 12h48v30H28L16 54V42H8z"/><path d="M18 24h28M18 32h18"/>' }
@@ -65,17 +65,17 @@
   /* ---------- Sistema de climatização: pontos interativos ---------- */
   const partes = [
     { t: 'Compressor', x: 372, y: 253, d: 'Fica no motor e bombeia o gás refrigerante pelo sistema. É o coração do ar-condicionado.',
-      s: 'Barulho, ar fraco ou ar que não gela.', f: 'Troca de compressor' },
-    { t: 'Condensador', x: 716, y: 202, d: 'Fica na frente do caminhão e tira o calor do gás com o vento que entra pela grade.',
+      s: 'Barulho, ar fraco ou que não gela.', f: 'Troca de compressor' },
+    { t: 'Condensador', x: 716, y: 202, d: 'Fica na frente do caminhão e retira o calor do gás com o vento que entra pela grade.',
       s: 'Ar que gela pouco com o caminhão parado ou no trânsito.', f: 'Conserto e manutenção preventiva' },
-    { t: 'Filtro secador', x: 636, y: 170, d: 'Segura a umidade e a sujeira que circulam junto com o gás.',
+    { t: 'Filtro secador', x: 636, y: 170, d: 'Retém a umidade e a sujeira que circulam com o gás.',
       s: 'Sistema entupido, ar que gela e para.', f: 'Manutenção preventiva' },
-    { t: 'Válvula de expansão', x: 576, y: 258, d: 'Baixa a pressão do gás, que esfria muito antes de entrar no evaporador.',
-      s: 'Ar que congela e depois para, ou que não gela.', f: 'Conserto' },
+    { t: 'Válvula de expansão', x: 576, y: 258, d: 'Reduz a pressão do gás, que esfria bastante antes de entrar no evaporador.',
+      s: 'Ar que congela e depois para de gelar, ou que não gela.', f: 'Conserto' },
     { t: 'Evaporador', x: 520, y: 124, d: 'Fica na cabine. O ventilador passa o ar pelas aletas geladas e manda para as saídas.',
       s: 'Cheiro ruim e água pingando dentro da cabine.', f: 'Higienização' },
     { t: 'Gás refrigerante', x: 456, y: 345, d: 'Circula pelo circuito todo: em vermelho, a linha quente de alta pressão; em azul, a linha fria.',
-      s: 'Ar que perdeu força aos poucos pode ser vazamento.', f: 'Carga de gás e conserto' }
+      s: 'Ar que perde força aos poucos pode indicar vazamento.', f: 'Carga de gás e conserto' }
   ];
   const hots = $('#hots'), panel = $('#sysPanel');
   hots.innerHTML = partes.map((p, i) => `<button class="hot__b" type="button" style="left:${((p.x - 70) / 680 * 100).toFixed(2)}%;top:${((p.y - 50) / 400 * 100).toFixed(2)}%" aria-label="${i + 1}: ${p.t}" aria-pressed="false">${i + 1}</button>`).join('');
@@ -136,7 +136,7 @@
     comfort.classList.toggle('on', on);
     $('#thermoFill').style.setProperty('--t', on ? '14%' : '88%');
     $('#cabStatus').textContent = on
-      ? 'Ar ligado: cabine fresca, vento gelado na saída e o motorista inteiro até o fim da viagem.'
+      ? 'Ar ligado: cabine fresca, vento gelado na saída e motorista descansado até o fim da viagem.'
       : 'Ar desligado: cabine abafada e vento quente na saída de ar.';
     $('#cabTag').textContent = on ? 'Na cabine: ar gelando' : 'Lá fora: sol forte';
   };
@@ -148,7 +148,7 @@
 
   /* ---------- Formulário de orçamento → WhatsApp ---------- */
   const qServ = $('#qServ');
-  qServ.innerHTML = ['Ainda não sei, quero um diagnóstico', ...servicos.map(s => s.t)].map(t => `<option>${t}</option>`).join('');
+  qServ.innerHTML = ['Ainda não sei; quero um diagnóstico', ...servicos.map(s => s.t)].map(t => `<option>${t}</option>`).join('');
   const form = $('#quote'), send = $('#qSend');
   const buildMsg = () => {
     const v = id => $(id).value.trim();
