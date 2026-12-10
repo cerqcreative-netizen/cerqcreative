@@ -164,7 +164,7 @@
   }
   ticks.innerHTML = tk;
   const needle = $('#needle'), hero = $('#inicio');
-  const drive = (window.francaDrive ||= { kmh: 80, ac: true });   // lido pela cena 3D
+  const drive = (window.francaDrive ||= { kmh: 80, ac: false });   // lido pela cena 3D
   const setSpeed = v => needle.style.setProperty('--deg', `${-120 + Math.max(0, Math.min(120, v)) * 2}deg`);
   setSpeed(reduce ? 80 : 0);
   const acBtn = $('#acBtn');
@@ -172,6 +172,7 @@
     const on = acBtn.getAttribute('aria-pressed') !== 'true';
     acBtn.setAttribute('aria-pressed', on);
     drive.ac = on;
+    acBtn.setAttribute('aria-label', on ? 'Desligar o ar-condicionado' : 'Ligar o ar-condicionado');
   });
   let heroOn = true;
   new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(hero);
@@ -200,10 +201,6 @@
     $('#cabTag').textContent = on ? 'Na cabine: ar gelando' : 'Lá fora: sol forte';
   };
   sw.addEventListener('click', () => setCab(sw.getAttribute('aria-pressed') !== 'true'));
-  // liga sozinho a primeira vez que a foto aparece, para mostrar o efeito
-  new IntersectionObserver((es, o) => es.forEach(en => {
-    if (en.isIntersecting) { setTimeout(() => { if (sw.getAttribute('aria-pressed') !== 'true') setCab(true); }, 1400); o.disconnect(); }
-  }), { threshold: .6 }).observe($('#cabPic'));
 
   /* ---------- Formulário de orçamento → WhatsApp ---------- */
   const qServ = $('#qServ');
