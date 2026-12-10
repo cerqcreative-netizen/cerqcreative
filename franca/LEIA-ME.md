@@ -30,7 +30,7 @@ assets/img/                fotos em WebP, logo, favicon e imagem de compartilham
 
 ## Fotos
 
-As fotos da galeria (`assets/img/foto-*.webp`) são da própria França; placas de veículos e marcas de terceiros foram desfocadas. O mural é obra de @RafaMarques.art (crédito na legenda). As demais fotos (topo, conforto, frotas) são do Unsplash, com licença gratuita para uso comercial; logos e letreiros de terceiros foram removidos ou desfocados.
+As fotos da galeria (`assets/img/foto-*.webp`) são da própria França; placas de veículos e marcas de terceiros foram desfocadas. O mural é obra de @RafaMarques.art (crédito na legenda). A foto do topo (`hero-foto.webp`) é uma foto real do Unsplash (caminhão Scania em rodovia do cerrado), com o nome da transportadora removido e a placa desfocada. As demais fotos (conforto, frotas) também são do Unsplash, com licença gratuita para uso comercial; logos e letreiros de terceiros foram removidos ou desfocados.
 A foto do topo é uma montagem: caminhão real com a marca da França aplicada na carreta, céu de pôr do sol de outra foto real e acabamento de cor. Não é o caminhão da empresa. Quando a França tiver fotos próprias da equipe e da oficina, troque os arquivos em `assets/img/` mantendo os mesmos nomes.
 
 ## Contatos usados no site

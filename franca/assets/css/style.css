@@ -459,3 +459,22 @@ button{font:inherit}
 .wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--wa);animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.25,1.45);opacity:0}}
 @media (max-width:560px){.wa-float{width:60px;padding:0;justify-content:center}.wa-float span{display:none}}
+
+/* ===== Topo com foto real (caminhão à esquerda, texto à direita) ===== */
+.hero--real .plx{background:#0e3a66}
+.hero--real .plx__photo{inset:0}
+.hero--real .plx__photo img{object-position:18% 70%}
+.js .hero--real .plx__l{animation:dollyReal 9s cubic-bezier(.16,.8,.2,1) both}
+@keyframes dollyReal{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero--real .hero__fx{background:linear-gradient(270deg,rgba(7,18,40,.86) 0%,rgba(7,18,40,.62) 36%,rgba(7,18,40,0) 62%),linear-gradient(0deg,rgba(8,10,14,.85) 0%,rgba(8,10,14,0) 26%)}
+.hero--real .hero__grid{justify-content:flex-end}
+.hero--real .hero__copy{max-width:600px}
+@media (max-width:900px){
+  .hero--real .plx__photo{inset:auto -10vw var(--mb,130px) -10vw;width:auto;height:auto;aspect-ratio:1300/1052}
+  .hero--real .plx__photo img{object-position:30% 100%}
+  .hero--real .plx{background:linear-gradient(180deg,#0a2547 0%,#1176c4 100%)}
+  .hero--real .plx__photo{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 90%,transparent 100%)}
+  .hero--real .hero__fx{background:linear-gradient(180deg,rgba(7,18,40,.9) 0%,rgba(7,18,40,.55) 40%,rgba(7,18,40,0) 62%),linear-gradient(0deg,rgba(8,10,14,.85) 0%,rgba(8,10,14,0) 22%)}
+  .hero--real .hero__grid{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.js .hero--real .plx__l{animation:none}}
