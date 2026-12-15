@@ -11,16 +11,19 @@
     { u: 0.220, v: 0.781, r: 1.0 }, { u: 0.446, v: 0.777, r: 1.0 },   // faróis
     { u: 0.233, v: 0.827, r: 0.55 }, { u: 0.437, v: 0.822, r: 0.55 }   // milha
   ];
-  let W = 0, H = 0, dpr = 1, map = null, motes = [], on = true, t0 = performance.now();
+  let W = 0, H = 0, dpr = 1, map = null, motes = [], on = true, running = false, t0 = performance.now();
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const lowEnd = (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
 
   const fit = () => {
     const r = cv.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    // celular: resolução menor no canvas (o efeito é suave, não precisa de 3x)
+    dpr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2);
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     updateMap();
-    motes = Array.from({ length: Math.round(Math.min(45, W / 30)) }, () => mote(true));
+    motes = Array.from({ length: Math.round(Math.min(lowEnd ? 18 : 45, W / 30)) }, () => mote(true));
   };
   // a foto faz um zoom lento ao abrir: recalcula a posição dos faróis a cada quadro
   const updateMap = () => {
@@ -86,12 +89,15 @@
       ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
     });
     ctx.globalCompositeOperation = 'source-over';
-    if (on && !reduce) requestAnimationFrame(draw);
+    if (on && !reduce && !document.hidden) requestAnimationFrame(draw); else running = false;
   };
+  const go = () => { if (!running && on && !document.hidden) { running = true; requestAnimationFrame(draw); } };
 
-  const start = () => { fit(); requestAnimationFrame(draw); };
+  const start = () => { fit(); if (reduce) draw(performance.now()); else go(); };
   if (img.complete) start(); else img.addEventListener('load', start, { once: true });
-  addEventListener('resize', () => { fit(); if (reduce) draw(performance.now()); });
-  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was && !reduce) requestAnimationFrame(draw); })
+  // redimensionar/girar a tela: recalcula uma vez quando parar de mexer
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fit(); if (reduce) draw(performance.now()); }, 120); });
+  document.addEventListener('visibilitychange', () => { if (!reduce) go(); });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (!reduce) go(); })
     .observe(document.getElementById('inicio'));
 })();

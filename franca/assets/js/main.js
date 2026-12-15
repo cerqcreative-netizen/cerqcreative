@@ -3,6 +3,27 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* trava a rolagem do fundo (no iPhone, overflow:hidden no body não basta) */
+  let lockY = 0, locks = 0;
+  const lockScroll = on => {
+    const b = document.body;
+    if (on) {
+      if (locks++) return;
+      lockY = scrollY;
+      Object.assign(b.style, { position: 'fixed', top: `-${lockY}px`, left: '0', right: '0', width: '100%' });
+    } else {
+      if (!locks || --locks) return;
+      Object.assign(b.style, { position: '', top: '', left: '', right: '', width: '' });
+      const html = document.documentElement, sb = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto'; scrollTo(0, lockY); html.style.scrollBehavior = sb;
+    }
+  };
+  let menuLocked = false;
+  const menuLock = on => {
+    if (on && !menuLocked && matchMedia('(max-width: 1080px)').matches) { menuLocked = true; lockScroll(true); }
+    else if (!on && menuLocked) { menuLocked = false; lockScroll(false); }
+  };
   const WA = 'https://wa.me/5575983479771?text=';
   const ic = (body) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
@@ -105,7 +126,7 @@
     { s: 'fachada-5', c: 'Entrada para clientes' }
   ];
   const gal = $('#gal');
-  gal.innerHTML = fotos.map((f, i) => `<button type="button" class="reveal ${f.k || ''}" data-i="${i}" data-cap="${f.c}" aria-label="Ampliar foto: ${f.c}"><img src="assets/img/foto-${f.s}-p.webp" alt="${f.c}" loading="lazy"></button>`).join('');
+  gal.innerHTML = fotos.map((f, i) => `<button type="button" class="reveal ${f.k || ''}" data-i="${i}" data-cap="${f.c}" aria-label="Ampliar foto: ${f.c}"><img src="assets/img/foto-${f.s}-p.webp" alt="${f.c}" loading="lazy" decoding="async" width="600" height="800"></button>`).join('');
   const lb = $('#lb'), lbImg = $('#lbImg'), lbFig = $('#lbFig');
   let li = 0, lastFocus = null, sx = null, moved = false;
   const lbShow = i => {
@@ -118,12 +139,12 @@
   const lbOpen = i => {
     lastFocus = document.activeElement; lbShow(i);
     lb.hidden = false; requestAnimationFrame(() => lb.classList.add('show'));
-    document.body.style.overflow = 'hidden'; $('#lbClose').focus();
+    lockScroll(true); $('#lbClose').focus({ preventScroll: true });
   };
   const lbClose = () => {
-    lb.classList.remove('show'); document.body.style.overflow = '';
+    lb.classList.remove('show'); lockScroll(false);
     setTimeout(() => { lb.hidden = true; }, reduce ? 0 : 250);
-    lastFocus?.focus();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
   gal.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) lbOpen(+b.dataset.i); });
   $('#lbClose').addEventListener('click', lbClose);
@@ -164,7 +185,7 @@
   }
   ticks.innerHTML = tk;
   const needle = $('#needle'), hero = $('#inicio');
-  const drive = (window.francaDrive ||= { kmh: 80, ac: false });   // lido pela cena 3D
+  const drive = window.francaDrive || (window.francaDrive = { kmh: 80, ac: false });
   const setSpeed = v => needle.style.setProperty('--deg', `${-120 + Math.max(0, Math.min(120, v)) * 2}deg`);
   setSpeed(reduce ? 80 : 0);
   const acBtn = $('#acBtn');
@@ -174,8 +195,11 @@
     drive.ac = on;
     acBtn.setAttribute('aria-label', on ? 'Desligar o ar-condicionado' : 'Ligar o ar-condicionado');
   });
-  let heroOn = true;
-  new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(hero);
+  // o ponteiro só roda com o topo na tela e a aba aberta (poupa bateria no celular)
+  let heroOn = true, spRun = false;
+  const spStart = () => { if (!reduce && !spRun && heroOn && !document.hidden) { spRun = true; lastT = performance.now(); lastY = scrollY; requestAnimationFrame(tickSpeed); } };
+  new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; spStart(); }).observe(hero);
+  document.addEventListener('visibilitychange', spStart);
   // rolar a página acelera o caminhão; parado, ele segue a uns 80 km/h
   let speed = 0, lastY = scrollY, lastT = performance.now();
   const tickSpeed = t => {
@@ -184,10 +208,10 @@
     const target = 80 + Math.min(38, (dy / dt) * 22) + Math.sin(t / 900) * 2;
     speed += (target - speed) * 0.08;
     drive.kmh = speed;
-    if (heroOn) setSpeed(speed);
-    requestAnimationFrame(tickSpeed);
+    setSpeed(speed);
+    if (heroOn && !document.hidden) requestAnimationFrame(tickSpeed); else spRun = false;
   };
-  if (!reduce) requestAnimationFrame(tickSpeed);
+  spStart();
 
   /* ---------- Na estrada: ligar o ar ---------- */
   const sw = $('#cabSwitch'), comfort = $('#conforto');
@@ -208,7 +232,7 @@
   const form = $('#quote'), send = $('#qSend');
   const buildMsg = () => {
     const v = id => $(id).value.trim();
-    const uni = $('input[name="unidade"]:checked', form)?.value;
+    const uniEl = $('input[name="unidade"]:checked', form), uni = uniEl ? uniEl.value : '';
     const lines = ['Olá! Vim pelo site e quero um orçamento.'];
     if (v('#qNome')) lines.push(`Nome: ${v('#qNome')}`);
     if (v('#qCam')) lines.push(`Caminhão: ${v('#qCam')}`);
@@ -221,6 +245,12 @@
   form.addEventListener('change', buildMsg);
   form.addEventListener('submit', e => { e.preventDefault(); buildMsg(); send.click(); });
   buildMsg();
+
+  /* ---------- Toque: os cards de serviço animam ao aparecer ---------- */
+  if (matchMedia('(hover: none), (pointer: coarse)').matches && !reduce) {
+    const liveObs = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('live', en.isIntersecting)), { threshold: .6 });
+    $$('.part').forEach(p => liveObs.observe(p));
+  }
 
   /* ---------- Entrada ao rolar ---------- */
   const revealObs = new IntersectionObserver(es => es.forEach(en => {
@@ -251,11 +281,14 @@
 
   /* ---------- Menu, link ativo e progresso ---------- */
   const top = $('#topo'), burger = $('.top__burger'), menu = $('#menu');
-  const closeMenu = () => { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Abrir menu'); menu.classList.remove('open'); };
+  const closeMenu = () => { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Abrir menu'); menu.classList.remove('open'); menuLock(false); };
+  // fecha o menu se a tela crescer (girar o tablet, redimensionar a janela)
+  matchMedia('(min-width: 1081px)').addEventListener ? matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) closeMenu(); }) : matchMedia('(min-width: 1081px)').addListener(e => { if (e.matches) closeMenu(); });
   burger.addEventListener('click', () => {
     const open = burger.getAttribute('aria-expanded') !== 'true';
     if (!open) return closeMenu();
     burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Fechar menu'); menu.classList.add('open');
+    menuLock(true);
   });
   $$('a', menu).forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); burger.focus(); } });

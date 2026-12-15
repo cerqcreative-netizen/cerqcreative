@@ -40,3 +40,14 @@ A foto do topo é uma montagem: caminhão real com a marca da França aplicada n
 - Instagram: @franca_arcondicionado
 
 Site por CerqCreative.
+
+
+## Compatibilidade (revisão de dezembro de 2026)
+
+Testado em Chrome (Android e PC), Safari (iPhone, iPad e Mac) e Firefox, de 320 px (iPhone SE) a 2560 px.
+
+- **Fontes** hospedadas em `assets/fonts/` (não dependem mais do Google Fonts).
+- **iPhone/Safari:** diagrama do sistema com largura explícita (antes sumia no Safari), brilho da peça ativa com filtro SVG, trava de rolagem própria para a galeria e o menu, recorte da câmera (notch) respeitado, altura de tela com `100svh` e reserva em `100vh`.
+- **Toque:** efeitos de hover só valem com mouse; no celular os cards de serviço animam ao aparecer na tela e todos os botões respondem ao toque; áreas de toque com 44 px.
+- **Desempenho:** animações do topo pausam fora da tela e com a aba em segundo plano; canvas em resolução menor no celular; foto do topo pré-carregada; imagens abaixo da dobra com carregamento tardio.
+- Suporte: iOS 15+, Android 8+ (Chrome atual), Safari 15+, Chrome/Edge/Firefox atuais.
