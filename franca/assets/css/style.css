@@ -63,7 +63,17 @@ button{font:inherit}
 /* ===== Cabeçalho ===== */
 .top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(16,19,24,.96)}
 .top__bar{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px)}
-.top__logo img{height:46px;width:auto}
+.top__logo{display:block;flex:none;line-height:0}
+.top__logo img{height:44px;width:auto;max-width:100%}
+.top__bar{padding-left:max(3vw,14px,env(safe-area-inset-left));padding-right:max(3vw,14px,env(safe-area-inset-right))}
+.top{padding-top:env(safe-area-inset-top)}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top__nav a,.top__cta{white-space:nowrap}
+@media (max-width:1440px) and (min-width:1081px){.top__logo img{height:36px}.top__nav a{padding:14px 7px;font-size:15px}.top__nav a::after{left:7px;right:7px}.top__cta{font-size:15px;padding:10px 12px}}
+@media (max-width:1240px) and (min-width:1081px){.top__nav a{padding:14px 5px;font-size:14px;letter-spacing:.05em}.top__nav a::after{left:5px;right:5px}.top__cta .ico+span{font-size:0;letter-spacing:0}.top__cta .ico+span::after{letter-spacing:.06em}.top__cta .ico+span::after{content:'Orçamento';font-size:15px}}
+@media (max-width:1080px){.top__logo img{height:40px}}
+@media (max-width:420px){.top__logo img{height:32px}.top__bar{gap:8px}}
+@media (max-width:340px){.top__logo img{height:27px}}
 .top__nav{display:flex;gap:2px;margin-left:auto}
 .top__nav a{position:relative;color:#fff;text-decoration:none;font:600 17px/1 var(--ff-l);letter-spacing:.07em;text-transform:uppercase;padding:14px 12px;opacity:.82;transition:opacity .2s}
 .top__nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -89,7 +99,7 @@ button{font:inherit}
 @media (max-width:560px){.top__logo img{height:38px}.top__cta span{display:none}.top__cta{padding:10px 13px}.top__bar{gap:8px}}
 
 /* ===== Topo: cena 3D ===== */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-top:84px;background:#2a2622;color:#fff;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(84px + env(safe-area-inset-top));background:#2a2622;color:#fff;overflow:hidden;isolation:isolate}
 .hero__stage{position:absolute;inset:0;z-index:-1}
 /* camadas de profundidade: céu, sol, cena (caminhão + chão), partículas */
 .plx{position:absolute;inset:0;overflow:hidden;background:#3b2c2a}
