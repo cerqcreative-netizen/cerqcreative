@@ -10,28 +10,39 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) mexeMenu(false)
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('on')) { mexeMenu(false); abre.focus(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.topo')) mexeMenu(false); });
 
-/* luz da abertura */
-const luz = $('#luz');
-luz.addEventListener('click', () => {
-  const on = luz.getAttribute('aria-checked') !== 'true';
-  luz.setAttribute('aria-checked', on);
-  $('.hero').classList.toggle('dia-on', on);
-  dispatchEvent(new CustomEvent('cerq:luz', { detail: on }));
-});
+/* profundidade: fundo, palavra e bicho andam em velocidades diferentes */
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calmo) {
+  const perto = new Set(); let mx = 0, my = 0, x = 0, y = 0, id = 0;
+  const pinta = () => {
+    x += (mx - x) * 0.09; y += (my - y) * 0.09;
+    const caixas = [...perto].map(c => [c, c.getBoundingClientRect()]);
+    caixas.forEach(([c, r]) => {
+      const p = (r.top + Math.min(r.height, innerHeight) / 2) / innerHeight - 0.5;
+      c.style.setProperty('--p', Math.max(-1.2, Math.min(1.2, p)).toFixed(4)); c.style.setProperty('--x', x.toFixed(4)); c.style.setProperty('--y', y.toFixed(4));
+    });
+    id = Math.abs(mx - x) + Math.abs(my - y) > 0.002 ? requestAnimationFrame(pinta) : 0;
+  };
+  const pede = () => { if (!id) id = requestAnimationFrame(pinta); };
+  const olha = new IntersectionObserver(es => { es.forEach(e => { perto[e.isIntersecting ? 'add' : 'delete'](e.target); e.target.classList.toggle('viva', e.isIntersecting); }); pede(); }, { rootMargin: '10%' });
+  document.querySelectorAll('[data-cena]').forEach(c => olha.observe(c));
+  addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede);
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; pede(); }, { passive: true });
+}
 
-/* desenhos dos serviços */
-const mes = { 1: 'a', 3: 'b', 4: 'c', 7: 'c', 9: 'a', 11: 'b', 12: 'c', 15: 'b', 17: 'a', 19: 'c', 22: 'c', 23: 'a', 25: 'b', 27: 'c' };
-$('#mes').innerHTML = Array.from({ length: 28 }, (_, i) => `<i class="${mes[i] || ''}"></i>`).join('');
-$('#onda').setAttribute('d', Array.from({ length: 60 }, (_, i) => { const h = 8 + 38 * Math.abs(Math.sin(i * 0.9) * Math.sin(i * 0.23 + 1)); return `M${34 + i * 9} ${265 - h}v${h * 2}`; }).join(''));
-
-/* um serviço aberto por vez, também em navegador antigo */
-const itens = [...document.querySelectorAll('details')];
-itens.forEach(d => d.addEventListener('toggle', () => { if (d.open) itens.forEach(o => { if (o !== d) o.open = false; }); }));
+/* a água-viva acende quando a cena chega; tocar nela (ou no botão) apaga e acende */
+const mar = $('#luz-cena'), luz = $('#luz'), agua = mar.querySelector('.bicho');
+const acende = on => { mar.classList.toggle('apagada', !on); luz.setAttribute('aria-checked', on); luz.querySelector('span').textContent = on ? 'Luz acesa' : 'Acender a luz'; };
+if (!calmo) {
+  acende(false);
+  const ve = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ve.disconnect(); setTimeout(acende, 500, true); } }, { threshold: 0.5 }); ve.observe(agua);
+}
+[luz, agua].forEach(e => e.addEventListener('click', () => acende(mar.classList.contains('apagada'))));
 
 /* o botão flutuante some onde já existe outro botão de WhatsApp */
 const vendo = new Set();
 const olho = new IntersectionObserver(es => { es.forEach(e => vendo[e.isIntersecting ? 'add' : 'delete'](e.target)); $('.flutua').classList.toggle('some', vendo.size > 0); });
-[$('.acoes'), $('#form')].forEach(e => olho.observe(e));
+[$('#chamada'), $('#form')].forEach(e => olho.observe(e));
 
 /* formulário: leva direto para a conversa */
 const enviar = $('#enviar'), nome = $('#nome'), erro = $('#erro');

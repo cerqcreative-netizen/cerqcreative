@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A1F5C">
+<meta name="theme-color" content="#050C2A">
 <title>Cerq Creative | Social media, design, vídeo e sites</title>
 <meta name="description" content="A Cerq Creative cuida das redes da sua empresa: social media, design de pôsteres, edição de reels, gravação, estratégia e criação de sites. Orçamento em 24h pelo WhatsApp.">
-<meta name="claude:search" content="Site da Cerq Creative, agência de social media, design, vídeo e criação de sites. Tem a logo em 3D que gira e acende a luz da página, a lista de serviços, um celular 3D com trabalhos, o passo a passo e um formulário que abre o WhatsApp. Visual azul-marinho, azul vivo e gelo.">
+<meta name="claude:search" content="Site da Cerq Creative, agência de social media, design, vídeo e criação de sites, no visual da Série Natureza: pavão, martim-pescador, borboleta, água-viva, baleia e arara azuis sobre palavras gigantes. Tem os serviços, um celular 3D com trabalhos, os seis pôsteres, o passo a passo e um formulário que abre o WhatsApp.">
 <meta name="google-site-verification" content="xjBWezpNVQHgjs8KETXLhKt57n4X7jqyYO2AW2cvOwo">
 <link rel="canonical" href="https://cerqcreative-netizen.github.io/cerqcreative/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Cerq Creative: visibilidade é estratégia.">
+<meta property="og:title" content="Cerq Creative: seja vista.">
 <meta property="og:description" content="Social media, design, vídeo e sites para empresas. Orçamento em 24h.">
 <meta property="og:url" content="https://cerqcreative-netizen.github.io/cerqcreative/">
 <meta property="og:image" content="https://cerqcreative-netizen.github.io/cerqcreative/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/f-pav.webp" as="image">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/js/cena.js" defer></script>
 <script src="assets/js/site.js" defer></script>
@@ -31,7 +32,7 @@
 <a class="pular" href="#servicos">Pular para o conteúdo</a>
 
 <header class="topo">
-  <a href="#inicio" aria-label="Cerq Creative, início"><img src="assets/img/logo-escura.webp" width="133" height="40" alt="Cerq Creative"></a>
+  <a href="#inicio" aria-label="Cerq Creative, início"><img src="assets/img/logo-clara.webp" width="133" height="40" alt="Cerq Creative"></a>
   <nav id="menu" aria-label="Principal">
     <a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a>
   </nav>
@@ -40,66 +41,75 @@
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <div class="dia" aria-hidden="true"></div>
+<section class="cena vista" id="inicio" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-pav.webp" alt="" fetchpriority="high"></div>
+  <p class="palavra" aria-hidden="true"><span>SEJA</span> <span>VISTA</span></p>
+  <div class="bicho"><img src="assets/img/pavao.webp" srcset="assets/img/pavao-m.webp 760w, assets/img/pavao.webp 1600w" sizes="(max-width:860px) 118vw, 62vw" width="1600" height="1559" alt="Pavão azul visto de perfil" fetchpriority="high"></div>
   <div class="miolo">
-    <h1><span>Visibilidade</span> <span>é estratégia.</span></h1>
-    <div class="cubo">
-      <div class="brilho" aria-hidden="true"></div>
-      <svg class="reserva" aria-hidden="true"><use href="#marca"/></svg>
-      <canvas id="logo3d" role="img" aria-label="Logo da Cerq Creative em 3D. Arraste para girar."></canvas>
-    </div>
-    <div class="chamada">
+    <div class="vidro" id="chamada">
+      <p class="rotulo">Social media, design, vídeo e sites</p>
+      <h1>Quem não aparece, não é <b>escolhido.</b></h1>
       <p>A Cerq cuida do planejamento, do design, dos vídeos e do site para a sua empresa ser vista por quem compra dela.</p>
-      <div class="acoes">
-        <a class="bt azul grande" href="https://wa.me/5571997379082?text=Oi%2C%20Cerq!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Pedir orçamento</a>
-        <a class="bt linha grande" href="#trabalhos">Ver trabalhos</a>
-      </div>
+      <div class="acoes"><a class="bt azul grande" href="https://wa.me/5571997379082?text=Oi%2C%20Cerq!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Pedir orçamento</a><a class="bt linha grande" href="#trabalhos">Ver trabalhos</a></div>
       <p class="mini">Orçamento em 24h, direto no WhatsApp.</p>
     </div>
-    <button class="luz" id="luz" type="button" role="switch" aria-checked="false"><i></i><span>Acender a luz</span></button>
   </div>
 </section>
 
-<section class="gelo servicos" id="servicos">
+<section class="cena foco" id="servicos" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-foco.webp" alt="" loading="lazy"></div>
+  <p class="palavra" aria-hidden="true">FOCO</p>
+  <div class="bicho"><img src="assets/img/martim.webp" srcset="assets/img/martim-m.webp 760w, assets/img/martim.webp 1300w" sizes="(max-width:860px) 92vw, 48vw" width="1300" height="1525" alt="Martim-pescador azul e laranja pousado em um tronco" loading="lazy"></div>
   <div class="miolo">
-    <h2 class="pe">O que <b>fazemos</b></h2>
-    <div class="lista">
-      <details name="s" open>
-        <summary><h3>Social media completo</h3></summary>
-        <div class="dentro"><div><p>Gestão do seu perfil com conteúdo planejado: stories que geram conversa, destaques organizados que vendem por você e reels que alcançam gente nova.</p><p class="tem">Stories, destaques, reels e calendário de posts</p></div>
-        <div class="arte trio"><img src="assets/img/post-2.webp" alt="" width="720" height="900" loading="lazy"><img src="assets/img/post-1.webp" alt="" width="720" height="900" loading="lazy"><img src="assets/img/post-6.webp" alt="" width="720" height="900" loading="lazy"></div></div>
-      </details>
-      <details name="s">
-        <summary><h3>Design de pôsteres</h3></summary>
-        <div class="dentro"><div><p>Pôsteres, flyers, banners e posts com identidade forte e acabamento profissional, prontos para a tela ou para a gráfica.</p><p class="tem">Pôsteres, posts, banners e flyers</p></div>
-        <div class="arte par"><img src="assets/img/post-3.webp" alt="" width="720" height="900" loading="lazy"><img src="assets/img/post-4.webp" alt="" width="720" height="900" loading="lazy"></div></div>
-      </details>
-      <details name="s">
-        <summary><h3>Marketing e estratégia</h3></summary>
-        <div class="dentro"><div><p>Planejamento de campanhas, posicionamento e linha editorial, com metas claras para cada mês.</p><p class="tem">Planejamento, campanhas e linha editorial</p></div>
-        <div class="arte plano"><div class="mes" id="mes"></div><ul><li class="a">Reels</li><li class="b">Post</li><li class="c">Stories</li></ul></div></div>
-      </details>
-      <details name="s">
-        <summary><h3>Edição de reels</h3></summary>
-        <div class="dentro"><div><p>Cortes, legendas, trilha e efeitos no ritmo que segura quem está rolando o feed.</p><p class="tem">Reels, TikTok e legendas</p></div>
-        <div class="arte"><svg class="tempo" viewBox="0 0 600 340" role="img" aria-label="Linha do tempo de edição de vídeo"><g class="regua"><path d="M30 40h540"/><path d="M30 34v12M138 34v12M246 34v12M354 34v12M462 34v12M570 34v12"/></g><g><rect x="30" y="70" width="150" height="74" rx="10" fill="#1F4FFF"/><rect x="186" y="70" width="84" height="74" rx="10" fill="#6FA8FF"/><rect x="276" y="70" width="190" height="74" rx="10" fill="#1F4FFF"/><rect x="472" y="70" width="98" height="74" rx="10" fill="#6FA8FF"/></g><g fill="#fff"><rect x="50" y="160" width="110" height="42" rx="21"/><rect x="200" y="160" width="150" height="42" rx="21"/><rect x="380" y="160" width="140" height="42" rx="21"/></g><g fill="#0A1F5C" font-size="19" font-weight="600" text-anchor="middle"><text x="105" y="188">para de</text><text x="275" y="188">rolar o feed</text><text x="450" y="188">e olha isso</text></g><path id="onda" stroke="#6FA8FF" stroke-width="5" stroke-linecap="round"/><g class="agulha"><path d="M0 28v290" stroke="#fff" stroke-width="3"/><path d="M-11 22h22v14l-11 11-11-11z" fill="#fff"/></g></svg></div></div>
-      </details>
-      <details name="s">
-        <summary><h3>Fotos e gravação no local</h3></summary>
-        <div class="dentro"><div><p>Vamos até a sua empresa fotografar e gravar produtos, equipe e bastidores. Imagem sua, sem foto genérica de banco.</p><p class="tem">Fotos, vídeos e bastidores</p></div>
-        <div class="arte visor"><img src="assets/img/logo-3d.webp" alt="" width="900" height="900" loading="lazy"><b class="rec">REC</b><i></i></div></div>
-      </details>
-      <details name="s">
-        <summary><h3>Consultoria para crescer</h3></summary>
-        <div class="dentro"><div><p>Analisamos o seu perfil e mostramos o que a empresa precisa mudar para crescer nas redes, em ordem de prioridade.</p><p class="tem">Diagnóstico e plano de ação</p></div>
-        <div class="arte exame"><ul><li>A bio diz o que você vende?</li><li>O destaque responde preço e prazo?</li><li>A capa do reels dá para ler?</li><li>O link leva ao WhatsApp?</li></ul></div></div>
-      </details>
-      <details name="s">
-        <summary><h3>Criação de sites</h3></summary>
-        <div class="dentro"><div><p>Sites rápidos e bonitos no celular, que apresentam o seu negócio e levam o cliente direto para o seu WhatsApp.</p><p class="tem">Sites institucionais, landing pages e cardápios</p></div>
-        <div class="arte janela"><img src="assets/img/site-franca.webp" alt="Site da França Ar Condicionado para Caminhões" width="1200" height="750" loading="lazy"></div></div>
-      </details>
+    <div class="vidro">
+      <p class="rotulo">01 · Planejamento</p>
+      <h2>Um mergulho. Um <b>alvo.</b></h2>
+      <p>Planejamento que mira antes de mergulhar.</p>
+      <ul class="itens"><li><h3>Marketing e estratégia</h3><p>Campanhas, posicionamento e linha editorial, com metas claras para cada mês.</p></li><li><h3>Consultoria para crescer</h3><p>Analisamos o seu perfil e mostramos o que mudar primeiro.</p></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="cena forma" id="forma" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-forma.webp" alt="" loading="lazy"></div>
+  <p class="palavra" aria-hidden="true">FORMA</p>
+  <div class="bicho"><div class="asas"><div><img src="assets/img/borboleta.webp" srcset="assets/img/borboleta-m.webp 760w, assets/img/borboleta.webp 1700w" sizes="(max-width:860px) 114vw, 62vw" width="1700" height="1119" alt="Borboleta morpho de asas azuis abertas" loading="lazy"></div><div><img src="assets/img/borboleta.webp" srcset="assets/img/borboleta-m.webp 760w, assets/img/borboleta.webp 1700w" sizes="(max-width:860px) 114vw, 62vw" width="1700" height="1119" alt="" loading="lazy"></div></div></div>
+  <img class="frente" src="assets/img/borra-borboleta.webp" alt="" loading="lazy">
+  <div class="miolo">
+    <div class="vidro">
+      <p class="rotulo">02 · Identidade</p>
+      <h2>Muda a forma. Fica a <b>essência.</b></h2>
+      <p>Identidade visual, feed e site falando a mesma língua.</p>
+      <ul class="itens"><li><h3>Design de pôsteres</h3><p>Pôsteres, posts, banners e flyers prontos para a tela ou para a gráfica.</p></li><li><h3>Criação de sites</h3><p>Rápidos no celular, com o cliente a um toque do seu WhatsApp.</p></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="cena mundo" id="mundo" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-mundo.webp" alt="" loading="lazy"></div>
+  <p class="palavra" aria-hidden="true">MUNDO</p>
+  <div class="bicho"><img src="assets/img/baleia.webp" srcset="assets/img/baleia-m.webp 571w, assets/img/baleia.webp 817w" sizes="(max-width:860px) 66vw, 34vw" width="817" height="1288" alt="Baleia jubarte subindo para a superfície" loading="lazy"></div>
+  <div class="miolo">
+    <div class="vidro">
+      <p class="rotulo">03 · Alcance</p>
+      <h2>Do Brasil para qualquer <b>oceano.</b></h2>
+      <p>A Cerq atende marcas em qualquer lugar do mundo, com tudo combinado pelo WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cena luz" id="luz-cena" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-luz.webp" alt="" loading="lazy"></div>
+  <p class="palavra" aria-hidden="true">LUZ</p>
+  <div class="bicho"><img src="assets/img/agua-viva.webp" srcset="assets/img/agua-viva-m.webp 608w, assets/img/agua-viva.webp 842w" sizes="(max-width:860px) 68vw, 36vw" width="842" height="1247" alt="Água-viva azul que acende no fundo do mar" loading="lazy"></div>
+  <img class="frente" src="assets/img/borra-agua.webp" alt="" loading="lazy">
+  <div class="miolo">
+    <div class="vidro">
+      <p class="rotulo">04 · Conteúdo</p>
+      <h2>Brilho próprio, até no fundo do <b>feed.</b></h2>
+      <p>Pôsteres, Reels e Stories feitos para parar a rolagem.</p>
+      <ul class="itens"><li><h3>Social media completo</h3><p>Stories, destaques, posts e calendário do seu perfil.</p></li><li><h3>Edição de reels</h3><p>Cortes, legendas, trilha e efeitos no ritmo certo.</p></li><li><h3>Fotos e gravação no local</h3><p>Vamos até a sua empresa gravar produtos, equipe e bastidores.</p></li></ul>
+      <button class="luz-bt" id="luz" type="button" role="switch" aria-checked="true"><i></i><span>Luz acesa</span></button>
     </div>
   </div>
 </section>
@@ -119,26 +129,27 @@
       </div>
       <div class="legendas">
         <div data-legenda><h3>França Ar Condicionado para Caminhões</h3><p>Site completo para uma oficina especializada em ar de caminhão, com o WhatsApp sempre a um toque de quem está na estrada.</p><a class="ir" href="https://cerqcreative-netizen.github.io/cerqcreative/franca/" target="_blank" rel="noopener">Abrir o site <svg><use href="#seta"/></svg></a></div>
-        <div data-legenda hidden><h3>O feed da própria Cerq</h3><p>Azul-marinho e gelo alternados, uma ideia por post e o mesmo sistema do primeiro ao último. É o que montamos para o seu perfil, com a sua cara.</p><a class="ir" href="https://www.instagram.com/cerrqcriative/" target="_blank" rel="noopener">Ver no Instagram <svg><use href="#seta"/></svg></a></div>
-        <div data-legenda hidden><h3>Capa que faz abrir o vídeo</h3><p>Título curto, letra grande e tudo no centro, para continuar legível quando a capa vira miniatura no perfil.</p><a class="ir" href="https://www.instagram.com/cerrqcriative/" target="_blank" rel="noopener">Ver no Instagram <svg><use href="#seta"/></svg></a></div>
+        <div data-legenda hidden><h3>O feed da própria Cerq</h3><p>A Série Natureza: um bicho azul e uma palavra por pôster, sempre com a mesma luz e a mesma letra. É esse cuidado que levamos para o seu perfil, com a sua cara.</p><a class="ir" href="https://www.instagram.com/cerrqcreative/" target="_blank" rel="noopener">Ver no Instagram <svg><use href="#seta"/></svg></a></div>
+        <div data-legenda hidden><h3>Capa que faz abrir o vídeo</h3><p>Uma palavra grande, uma imagem forte e tudo no centro, para continuar legível quando a capa vira miniatura no perfil.</p><a class="ir" href="https://www.instagram.com/cerrqcreative/" target="_blank" rel="noopener">Ver no Instagram <svg><use href="#seta"/></svg></a></div>
       </div>
       <p class="mini">Arraste o celular para girar. Toque para trocar a tela.</p>
     </div>
   </div>
-  <div class="faixa" tabindex="0" role="region" aria-label="Posts da Cerq Creative">
-    <img src="assets/img/post-1.webp" alt="Post: Qual post trouxe cliente em 2026?" width="720" height="900" loading="lazy">
-    <img src="assets/img/post-2.webp" alt="Post: 3 posts fixados" width="720" height="900" loading="lazy">
-    <img src="assets/img/post-3.webp" alt="Post: A capa do reels também vende" width="720" height="900" loading="lazy">
-    <img src="assets/img/post-4.webp" alt="Post: Logo ou rosto na foto de perfil?" width="720" height="900" loading="lazy">
-    <img src="assets/img/post-6.webp" alt="Post: Seu Instagram já começou atrasado?" width="720" height="900" loading="lazy">
-    <img src="assets/img/post-5.webp" alt="Post: Público certo" width="720" height="900" loading="lazy">
+  <div class="faixa" tabindex="0" role="region" aria-label="Pôsteres da Cerq Creative">
+    <img src="assets/img/poster-1.webp" alt="Pôster Foco. Um mergulho. Um alvo." width="880" height="1100" loading="lazy">
+    <img src="assets/img/poster-2.webp" alt="Pôster Forma. Muda a forma. Fica a essência." width="880" height="1100" loading="lazy">
+    <img src="assets/img/poster-3.webp" alt="Pôster Mundo. Do Brasil para qualquer oceano." width="880" height="1100" loading="lazy">
+    <img src="assets/img/poster-4.webp" alt="Pôster Luz. Brilho próprio, até no fundo do feed." width="880" height="1100" loading="lazy">
+    <img src="assets/img/poster-5.webp" alt="Pôster Seja vista. Quem não aparece, não é escolhido." width="880" height="1100" loading="lazy">
+    <img src="assets/img/poster-6.webp" alt="Pôster Voo. Vamos voar mais alto?" width="880" height="1100" loading="lazy">
   </div>
 </section>
 
-<section class="gelo processo" id="processo">
+<section class="processo" id="processo" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-proc.webp" alt="" loading="lazy"></div>
   <div class="miolo">
     <h2>Do primeiro papo <b>ao resultado.</b></h2>
-    <ol>
+    <ol class="vidro">
       <li><h3>Diagnóstico</h3><p>Entendemos sua empresa, seu público e onde você está hoje nas redes.</p></li>
       <li><h3>Estratégia</h3><p>Montamos o plano: objetivos, linha editorial e calendário de conteúdo.</p></li>
       <li><h3>Produção</h3><p>Criamos as artes, gravamos, fotografamos e editamos os vídeos.</p></li>
@@ -148,24 +159,27 @@
   </div>
 </section>
 
-<section class="vivo contato" id="contato">
-  <svg class="fantasma" aria-hidden="true"><use href="#marca"/></svg>
+<section class="cena voo" id="contato" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-voo.webp" alt="" loading="lazy"></div>
+  <p class="palavra" aria-hidden="true">VOO</p>
+  <div class="bicho"><img src="assets/img/arara.webp" srcset="assets/img/arara-m.webp 760w, assets/img/arara.webp 1407w" sizes="(max-width:860px) 108vw, 66vw" width="1407" height="758" alt="Arara-azul voando sobre o mar" loading="lazy"></div>
   <div class="miolo">
-    <div>
-      <h2>Bora tirar sua empresa do escuro?</h2>
+    <div class="vidro">
+      <p class="rotulo">06 · Convite</p>
+      <h2>Vamos voar mais <b>alto?</b></h2>
       <p>Preencha e a conversa já abre no nosso WhatsApp com tudo escrito. Orçamento em 24h.</p>
       <dl>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5571997379082" target="_blank" rel="noopener">+55 71 99737-9082</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cerrqcriative/" target="_blank" rel="noopener">@cerrqcriative</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cerrqcreative/" target="_blank" rel="noopener">@cerrqcreative</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:cerqcreative@gmail.com">cerqcreative@gmail.com</a></dd></div>
       </dl>
     </div>
-    <form id="form">
+    <form id="form" class="vidro">
       <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" required></label>
       <label for="empresa">Empresa<input id="empresa" name="empresa" autocomplete="organization"></label>
       <label for="servico">O que você precisa?<select id="servico" name="servico"><option>Social media completo</option><option>Design de pôsteres e artes</option><option>Marketing e estratégia</option><option>Edição de reels</option><option>Fotos e gravação no local</option><option>Consultoria para crescer</option><option>Criação de site</option><option>Ainda não sei, quero conversar</option></select></label>
       <label for="msg">Conte um pouco (opcional)<textarea id="msg" name="msg" rows="3"></textarea></label>
-      <a class="bt escuro grande" id="enviar" href="https://wa.me/5571997379082" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Abrir conversa no WhatsApp</a>
+      <a class="bt azul grande" id="enviar" href="https://wa.me/5571997379082" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Abrir conversa no WhatsApp</a>
       <p class="erro" id="erro" role="alert"></p>
     </form>
   </div>

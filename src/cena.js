@@ -1,4 +1,4 @@
-/* Logo e celular em 3D. Depois de editar, gerar assets/js/cena.js (ver README). */
+/* Celular em 3D. Depois de editar, gerar assets/js/cena.js (ver README). */
 import * as T from 'three';
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,49 +92,6 @@ function brilho4(R, alt) {
   return g;
 }
 
-function logo3d(canvas) {
-  const p = palco(canvas, 28, 8.6), u = 1 / 62, g = new T.Group(); p.cena.add(g);
-  const mat = (cor, o) => new T.MeshPhysicalMaterial({ color: cor, roughness: 0.24, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, ...o });
-  const m1 = mat(0xffffff), m2 = mat(0x8fa6ff, { metalness: 0.35 }), m3 = mat(GELO, { emissive: CEU, emissiveIntensity: 0.5, side: T.DoubleSide });
-  const c1 = new T.Mesh(anel(89 * u, 38 * u, 0.926, 0.5), m1);
-  const c2 = new T.Mesh(anel(44 * u, 15 * u, 0.93, 0.3), m2); c2.position.z = 0.22;
-  const estrela = new T.Mesh(brilho4(61 * u, 0.3), m3);
-  estrela.position.set(65 * u, 0, 0.62);
-  g.add(c1, c2, estrela);
-  const pontos = [[105, 72, 10], [117, -60, 6.5], [85, -88, 4.5]].map(([x, y, r], i) => {
-    const b = new T.Mesh(new T.SphereGeometry(r * u, 32, 24), m3); b.position.set(x * u, y * u, 0.35 + i * 0.12); b.userData.y = y * u; g.add(b); return b;
-  });
-  c1.position.x = c2.position.x = 0; g.position.x = -0.12;
-  const sol = new T.DirectionalLight(0xffffff, 1.6); sol.position.set(-3, 4, 5); p.cena.add(sol);
-  p.r.shadowMap.enabled = true; p.r.shadowMap.type = T.PCFSoftShadowMap; sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 6; sol.shadow.normalBias = 0.03;
-  Object.assign(sol.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
-  g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); estrela.receiveShadow = estrela.castShadow = false;
-  const luz = new T.PointLight(CEU, 0, 9, 1.4); luz.position.set(65 * u, 0, 1.5); g.add(luz);
-
-  let ligada = false, l = 0, sobe = calmo ? 1 : 0;
-  const noite = [0xffffff, 0x8fa6ff, GELO].map(c => new T.Color(c)), dia = [AZUL, 0x9db6ff, FUNDO].map(c => new T.Color(c));
-  const mats = [m1, m2, m3];
-  const d = girar(canvas, () => document.getElementById('luz').click());
-  const pinta = () => {
-    mats.forEach((m, i) => m.color.lerpColors(noite[i], dia[i], l));
-    m3.emissiveIntensity = (1 - l) * 0.7 * sobe; luz.intensity = (1 - l) * 9 * sobe;
-    p.cena.environmentIntensity = (0.1 + 0.42 * sobe) + l * 0.4; sol.intensity = (0.15 + 1.9 * sobe) + l * 0.8;
-  };
-  p.cada((dt, t) => {
-    sobe += (1 - sobe) * Math.min(dt * 2.2, 1); l += ((ligada ? 1 : 0) - l) * Math.min(dt * 6, 1);
-    if (!d.preso) { d.y += d.vel * dt; d.vel *= Math.exp(-3 * dt); const alvo = Math.round(d.y / (Math.PI * 2)) * Math.PI * 2; if (Math.abs(d.vel) < 1.2) d.y += (alvo - d.y) * Math.min(dt * 2.5, 1); }
-    const s = calmo ? 0 : 1;
-    g.rotation.y = -0.42 + d.y + d.mx * 0.5 + Math.sin(t * 0.6) * 0.1 * s;
-    g.rotation.x = 0.12 + d.my * 0.3 + Math.sin(t * 0.45) * 0.04 * s;
-    g.position.y = Math.sin(t * 0.9) * 0.06 * s;
-    estrela.rotation.z = Math.sin(t * 0.7) * 0.1 * s;
-    pontos.forEach((b, i) => { b.position.y = b.userData.y + Math.sin(t * 1.1 + i * 2) * 0.05 * s; });
-    pinta();
-  });
-  addEventListener('cerq:luz', ev => { ligada = ev.detail; });
-  canvas.closest('.cubo').classList.add('pronto');
-}
-
 function retangulo(w, h, r) {
   const s = new T.Shape(), x = -w / 2, y = -h / 2;
   s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
@@ -186,7 +143,10 @@ function celular3d(canvas) {
   });
 }
 
-for (const [id, f] of [['logo3d', logo3d], ['celular3d', celular3d]]) {
+for (const [id, f] of [['celular3d', celular3d]]) {
   const c = document.getElementById(id);
-  try { f(c); } catch (e) { c.closest('.cubo').classList.add('sem3d'); }
+  try { f(c); } catch (e) { const cubo = c.closest('.cubo'), bs = [...document.querySelectorAll('[data-tela]')]; cubo.classList.add('sem3d');
+    /* sem 3D, os botões trocam a imagem parada */
+    bs.forEach((b, i) => b.addEventListener('click', () => { cubo.querySelector('.reserva').src = b.dataset.tela; bs.forEach((o, j) => o.setAttribute('aria-pressed', j === i)); document.querySelectorAll('[data-legenda]').forEach((e, j) => { e.hidden = j !== i; }); }));
+  }
 }
