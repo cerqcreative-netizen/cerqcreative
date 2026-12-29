@@ -148,6 +148,59 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 15px;border:1.500p
 input:focus,select:focus,textarea:focus{outline:3px solid var(--ceu);outline-offset:0;border-color:var(--azul)}
 [aria-invalid=true]{border-color:#c4202b}.erro{color:#b01722;font-weight:600;font-size:15px}.erro:empty{display:none}
 form .bt{padding:0 14px}p{text-wrap:pretty}
+
+/* viagem: tudo acontece num palco preso à tela, e a rolagem anda pelo caminho */
+#mundo3d,.regua,.mapa,.dica,.trilho{display:none}
+.galeria{display:grid;gap:12px;padding-top:clamp(50px,6vw,90px)}.galeria>p:last-child{max-width:52ch;color:#dbe6ff}.galeria+.faixa{padding-top:34px}
+.viaja .viagem{position:relative}
+.viaja .palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--breu)}
+.viaja #mundo3d{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}.viaja #mundo3d.pronto{opacity:1}
+.viaja .regua{display:block;position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden}.viaja .trilho{display:block;height:1900vh}
+.viaja .palco>section{position:absolute;inset:0;height:100vh;height:100svh;min-height:0;padding:0;background:none;overflow:visible;isolation:auto;pointer-events:none;display:block}
+.viaja .palco .fundo,.viaja .palco .palavra,.viaja .palco .bicho,.viaja .palco .frente,.viaja .palco .faixa,.viaja .palco .cubo,.viaja .palco>.cena::after{display:none}
+.viaja .palco::after{content:"";position:absolute;inset:0;background:url(img/grao.webp);opacity:.5;pointer-events:none}
+.viaja .palco>section>.miolo{position:absolute;inset:0;max-width:1640px;padding-block:0 clamp(24px,5vh,54px);display:flex;align-items:flex-end;margin-inline:auto}
+.viaja .forma .miolo,.viaja .mundo .miolo{justify-content:flex-end}
+.viaja .palco .vidro,.viaja .galeria,.viaja .texto{pointer-events:auto;will-change:transform,opacity}
+.viaja .palco>section:not(.vista) .vidro,.viaja .galeria,.viaja .texto,.viaja .cabeca,.viaja .processo li{visibility:hidden}
+.viaja .itens li{transition:opacity .5s,max-height .6s var(--curva),padding .6s var(--curva);opacity:0;max-height:0;padding-block:0;overflow:hidden}.viaja .itens li.ja{opacity:1;max-height:130px;padding-top:13px;padding-bottom:13px}.viaja .itens li.ja:last-child{padding-bottom:0}
+.viaja .trabalhos .miolo{justify-content:flex-end;align-items:center}
+.viaja .galeria{width:auto}.viaja .palco>section>.galeria{left:auto;right:max(5vw,calc(50vw - 740px));width:min(39vw,520px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0;gap:18px;margin:0}
+.viaja .texto{display:grid;width:min(41vw,540px)}
+.pega-fone{position:absolute;display:none;left:8vw;top:12%;width:42vw;height:78%;z-index:2;pointer-events:auto;touch-action:pan-y;cursor:grab}
+.viaja .processo .miolo{display:block}.viaja .cabeca{position:absolute;top:13svh;left:var(--lado);max-width:none;font-size:clamp(28px,2.700vw,42px)}
+.viaja .palco .processo ol{all:unset;position:absolute;left:calc(var(--lado) + 8vw);top:calc(54svh - 80px);width:min(46vw,620px)}
+.viaja .processo li,.viaja .processo li+li{position:absolute;inset:0 0 auto;border:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:30px;align-items:center;will-change:transform,opacity}
+.viaja .processo li::before{grid-row:span 2;font-size:clamp(130px,15vw,230px);line-height:.8;min-width:.62em;background:linear-gradient(#fff,#7fa2ff33);-webkit-background-clip:text;background-clip:text}
+.viaja .processo li h3{font-size:clamp(30px,3.400vw,52px);margin:0;align-self:end}.viaja .processo li p{font-size:19px;align-self:start;margin-top:10px;max-width:32ch}
+.viaja .voo{z-index:2;background:none;padding:0;isolation:auto;display:block;overflow:visible}.viaja .voo>.fundo,.viaja .voo>.palavra,.viaja .voo>.bicho,.viaja .voo::after{display:none}
+.viaja .voo .miolo{padding-block:8vh 40px}
+.viaja .mapa{position:absolute;right:20px;top:50%;translate:0 -50%;z-index:6;display:grid;gap:0}
+.mapa a{position:relative;display:grid;place-items:center;width:30px;height:34px;text-decoration:none}
+.mapa a::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffffff80;transition:.3s}.mapa a+a::after{content:"";position:absolute;left:14.500px;bottom:calc(50% + 9px);height:16px;width:1px;background:#ffffff40}
+.mapa .foi::before,.mapa .foi+a::after{background:var(--luz)}.mapa [data-aqui]::before{width:22px;height:22px;background:#fff;border-radius:0;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%)}
+.mapa span{position:absolute;right:36px;white-space:nowrap;padding:6px 12px;border-radius:99px;background:#0a1a55e6;font-size:14px;font-weight:600;opacity:0;transform:translateX(6px);transition:.2s;pointer-events:none}.mapa a:hover span,.mapa a:focus-visible span{opacity:1;transform:none}
+.viaja .dica{display:block;position:absolute;left:50%;top:calc(100svh - 62px);translate:-50% 0;margin:0;font-size:15px;font-weight:600;padding-bottom:26px;opacity:0;transition:opacity .4s;pointer-events:none}.dica::after{content:"";position:absolute;left:50%;bottom:0;width:1.500px;height:20px;background:linear-gradient(#ffffff00,#fff);animation:pinga 1.800s infinite}@keyframes pinga{from{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}to{opacity:0}}
+.abrindo .dica{opacity:1}.abrindo .flutua{scale:0;visibility:hidden}
+@media(max-width:860px){.viaja .mapa,.viaja .dica{display:none}}
+@media(max-aspect-ratio:85/100){
+  .viaja .palco .vidro{width:100%;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(160deg,#2a4fc4d9,#0d236be6 45%,#0a1a55eb);gap:10px;padding:20px 20px 22px}
+  .viaja .palco>section>.miolo{padding-bottom:16px}
+  .viaja .itens{grid-template-columns:minmax(0,1fr)}.viaja .itens li{grid-area:1/1;opacity:0!important;transform:translateY(16px);padding:12px 0 0;max-height:none;transition:opacity .4s,transform .5s var(--curva)}.viaja .itens li.vez{opacity:1!important;transform:none}
+  .viaja .luz-bt,.viaja .vista .mini,.viaja .flutua{display:none}.viaja .acoes{flex-wrap:nowrap}.viaja .acoes .bt{flex:1 1 auto;padding:0 10px;font-size:15px;min-height:50px;gap:7px}.viaja .vista .vidro p{font-size:16px;line-height:1.42}
+  .viaja .palco>section>.galeria{left:var(--lado);right:var(--lado);width:auto;inset-block:92px auto;gap:10px}.viaja .galeria>p:last-child{display:none}
+  .viaja .texto{display:grid;gap:12px;width:100%;justify-items:stretch}.viaja .texto h2{display:none}.viaja .texto .mini{display:none}.viaja .trabalhos .miolo{align-items:flex-end}.viaja .legendas p{font-size:16px;line-height:1.4}.viaja .legendas h3{font-size:22px;margin-bottom:6px}.viaja .legendas{min-height:176px}
+  .pega-fone{left:0;width:100%;top:88px;height:52%}
+  .viaja .cabeca{top:92px;font-size:30px;right:var(--lado)}
+  .viaja .palco .processo ol{left:var(--lado);right:var(--lado);width:auto;top:calc(54svh - 70px)}.viaja .processo li,.viaja .processo li+li{column-gap:16px}.viaja .processo li::before{font-size:124px}.viaja .processo li h3{font-size:30px}.viaja .processo li p{font-size:17px;margin-top:6px}
+}
+@media(max-aspect-ratio:85/100) and (max-height:720px){.viaja .vista .rotulo{display:none}.viaja .palco .vidro{padding:16px 18px}.viaja .vista .vidro p{font-size:15px}.viaja .palco .vidro h1,.viaja .palco .vidro h2{font-size:28px}}
+@media(max-height:560px) and (min-aspect-ratio:85/100){
+  .viaja .palco .vidro{gap:7px;padding:14px 18px;width:min(46vw,420px)}.viaja .palco .vidro h1,.viaja .palco .vidro h2{font-size:24px}.viaja .palco .vidro p{font-size:14px;line-height:1.35}.viaja .palco>section>.miolo{padding-bottom:12px}
+  .viaja .itens{grid-template-columns:minmax(0,1fr)}.viaja .itens li{grid-area:1/1;opacity:0!important;max-height:none;padding:8px 0 0!important}.viaja .itens li.vez{opacity:1!important}.viaja .itens h3{font-size:16px}
+  .viaja .vista .mini,.viaja .luz-bt,.viaja .texto .mini,.viaja .mapa{display:none}.viaja .bt.grande{min-height:42px;font-size:14px;padding:0 12px}.viaja .texto{gap:10px;padding-top:64px}.viaja .texto h2{font-size:24px}.viaja .legendas{min-height:0}.viaja .legendas p{font-size:14px}.viaja .legendas h3{font-size:18px;margin-bottom:4px}.viaja .telas button{min-height:40px;padding:0 14px;font-size:14px}
+  .viaja .cabeca{top:78px;font-size:22px}.viaja .processo li h3{font-size:24px}.viaja .processo li p{font-size:15px}.viaja .processo li::before{font-size:90px}
+}
 footer{background:var(--breu);display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;padding:38px max(var(--lado),calc(50vw - 680px + 5vw));font-size:15px;color:var(--gelo)}footer p:last-child{margin-left:auto}
 .flutua{position:fixed;z-index:9;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:#fff;box-shadow:0 8px 26px #060f3366,0 0 0 2px #fff;transition:scale .25s,visibility .25s}.flutua svg{width:32px;height:32px}.flutua.some{scale:0;visibility:hidden}
 @media(max-width:600px){footer{padding-bottom:96px}footer p:last-child{margin-left:0}}

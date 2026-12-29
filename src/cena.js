@@ -1,5 +1,6 @@
 /* Celular em 3D. Depois de editar, gerar assets/js/cena.js (ver README). */
 import * as T from 'three';
+import { viagem } from './viagem.js';
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AZUL = 0x1f4fff, CEU = 0x6fa8ff, FUNDO = 0x0a1f5c, GELO = 0xdce8ff;
@@ -99,8 +100,9 @@ function retangulo(w, h, r) {
   return s;
 }
 
-function celular3d(canvas) {
-  const p = palco(canvas, 26, 10.7), g = new T.Group(); p.cena.add(g); p.cena.environmentIntensity = 0.9;
+/* o aparelho em si, usado na viagem e na versão parada */
+function aparelho(cena) {
+  const g = new T.Group();
   const W = 2.06, H = 4.36, P = 0.2;
   const corpo = new T.Mesh(new T.ExtrudeGeometry(retangulo(W, H, 0.34), { depth: P, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelOffset: -0.05, bevelSegments: 5, curveSegments: 24 }).translate(0, 0, -P / 2),
     new T.MeshPhysicalMaterial({ color: 0x3a5bd0, metalness: 0.95, roughness: 0.28 }));
@@ -121,31 +123,44 @@ function celular3d(canvas) {
   marca.add(new T.Mesh(anel(89 * v, 38 * v, 0.926, 0.012), mb), new T.Mesh(anel(44 * v, 15 * v, 0.93, 0.012), new T.MeshPhysicalMaterial({ color: 0x9aacff, roughness: 0.3 })));
   const est = new T.Mesh(brilho4(61 * v, 0.02), mb); est.position.x = 65 * v; marca.add(est);
   marca.rotation.y = Math.PI; marca.position.z = -P / 2 - 0.06; g.add(marca);
-  const sol = new T.DirectionalLight(0xffffff, 1.4); sol.position.set(-3, 4, 6); p.cena.add(sol);
+  const sol = new T.DirectionalLight(0xffffff, 1.4); sol.position.set(-3, 4, 6); cena.add(sol);
 
   const botoes = [...document.querySelectorAll('[data-tela]')], carr = new T.TextureLoader();
   const tex = botoes.map(b => { const t = carr.load(b.dataset.tela); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; });
-  let atual = 0, volta = 0, trocou = true; telaMat.map = tex[0];
-  const escolhe = i => {
-    if (i === atual) return;
-    atual = i; volta = calmo ? 0 : Math.PI * 2; trocou = calmo; if (calmo) telaMat.map = tex[i];
+  const o = { g, atual: 0, volta: 0 }; let trocou = true; telaMat.map = tex[0];
+  o.escolhe = i => {
+    if (i === o.atual) return;
+    o.atual = i; o.volta = calmo ? 0 : Math.PI * 2; trocou = calmo; if (calmo) telaMat.map = tex[i];
     botoes.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     document.querySelectorAll('[data-legenda]').forEach((e, j) => { e.hidden = j !== i; });
   };
-  botoes.forEach((b, i) => b.addEventListener('click', () => escolhe(i)));
-  const d = girar(canvas, () => escolhe((atual + 1) % botoes.length));
+  o.anda = dt => { if (o.volta > 0) { o.volta = Math.max(0, o.volta - Math.max(o.volta * 3.4, 0.5) * dt); if (!trocou && o.volta < Math.PI) { telaMat.map = tex[o.atual]; trocou = true; } } };
+  o.mostra = (i, dt) => { o.escolhe(i); o.anda(dt); };
+  o.total = botoes.length; o.botoes = botoes;
+  return o;
+}
+
+function celular3d(canvas) {
+  const p = palco(canvas, 26, 10.7), o = aparelho(p.cena), g = o.g; p.cena.add(g); p.cena.environmentIntensity = 0.9;
+  o.botoes.forEach((b, i) => b.addEventListener('click', () => o.escolhe(i)));
+  const d = girar(canvas, () => o.escolhe((o.atual + 1) % o.total));
   p.cada((dt, t) => {
-    if (volta > 0) { volta = Math.max(0, volta - Math.max(volta * 3.4, 0.5) * dt); if (!trocou && volta < Math.PI) { telaMat.map = tex[atual]; trocou = true; } }
+    o.anda(dt);
     if (!d.preso) { d.y += d.vel * dt; d.vel *= Math.exp(-2.4 * dt); const alvo = Math.round(d.y / (Math.PI * 2)) * Math.PI * 2; if (Math.abs(d.vel) < 0.8) d.y += (alvo - d.y) * Math.min(dt * 1.6, 1); }
     const s = calmo ? 0 : 1;
-    g.rotation.set(0.05 + d.my * 0.15, -0.38 + d.y - volta + d.mx * 0.35 + Math.sin(t * 0.5) * 0.08 * s, 0.06);
+    g.rotation.set(0.05 + d.my * 0.15, -0.38 + d.y - o.volta + d.mx * 0.35 + Math.sin(t * 0.5) * 0.08 * s, 0.06);
     g.position.y = Math.sin(t * 0.8) * 0.05 * s;
   });
 }
 
-for (const [id, f] of [['celular3d', celular3d]]) {
-  const c = document.getElementById(id);
-  try { f(c); } catch (e) { const cubo = c.closest('.cubo'), bs = [...document.querySelectorAll('[data-tela]')]; cubo.classList.add('sem3d');
+/* com WebGL e sem pedido de menos movimento, o site vira viagem; senão, fica a página por partes */
+const temGL = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
+if (!calmo && temGL()) {
+  viagem((r, cena) => { cena.environment = estudio(r); cena.environmentIntensity = 0.9; return aparelho(cena); });
+} else {
+  const c = document.getElementById('celular3d'), cubo = c.closest('.cubo');
+  try { celular3d(c); } catch (e) {
+    const bs = [...document.querySelectorAll('[data-tela]')]; cubo.classList.add('sem3d');
     /* sem 3D, os botões trocam a imagem parada */
     bs.forEach((b, i) => b.addEventListener('click', () => { cubo.querySelector('.reserva').src = b.dataset.tela; bs.forEach((o, j) => o.setAttribute('aria-pressed', j === i)); document.querySelectorAll('[data-legenda]').forEach((e, j) => { e.hidden = j !== i; }); }));
   }

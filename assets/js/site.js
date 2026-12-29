@@ -11,7 +11,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.cont
 document.addEventListener('click', e => { if (!e.target.closest('.topo')) mexeMenu(false); });
 
 /* profundidade: fundo, palavra e bicho andam em velocidades diferentes */
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const viaja = document.documentElement.classList.contains('viaja'), calmo = viaja || matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calmo) {
   const perto = new Set(); let mx = 0, my = 0, x = 0, y = 0, id = 0;
   const pinta = () => {
@@ -37,12 +37,12 @@ if (!calmo) {
   acende(false);
   const ve = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ve.disconnect(); setTimeout(acende, 500, true); } }, { threshold: 0.5 }); ve.observe(agua);
 }
-[luz, agua].forEach(e => e.addEventListener('click', () => acende(mar.classList.contains('apagada'))));
+if (!viaja) [luz, agua].forEach(e => e.addEventListener('click', () => acende(mar.classList.contains('apagada'))));
 
 /* o botão flutuante some onde já existe outro botão de WhatsApp */
 const vendo = new Set();
 const olho = new IntersectionObserver(es => { es.forEach(e => vendo[e.isIntersecting ? 'add' : 'delete'](e.target)); $('.flutua').classList.toggle('some', vendo.size > 0); });
-[$('#chamada'), $('#form')].forEach(e => olho.observe(e));
+(viaja ? [$('#form')] : [$('#chamada'), $('#form')]).forEach(e => olho.observe(e));
 
 /* formulário: leva direto para a conversa */
 const enviar = $('#enviar'), nome = $('#nome'), erro = $('#erro');

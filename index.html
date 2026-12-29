@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050C2A">
 <title>Cerq Creative | Social media, design, vídeo e sites</title>
 <meta name="description" content="A Cerq Creative cuida das redes da sua empresa: social media, design de pôsteres, edição de reels, gravação, estratégia e criação de sites. Orçamento em 24h pelo WhatsApp.">
-<meta name="claude:search" content="Site da Cerq Creative, agência de social media, design, vídeo e criação de sites, no visual da Série Natureza: pavão, martim-pescador, borboleta, água-viva, baleia e arara azuis sobre palavras gigantes. Tem os serviços, um celular 3D com trabalhos, os seis pôsteres, o passo a passo e um formulário que abre o WhatsApp.">
+<meta name="claude:search" content="Site da Cerq Creative, agência de social media, design, vídeo e criação de sites, no visual da Série Natureza: pavão, martim-pescador, borboleta, água-viva, baleia e arara azuis sobre palavras gigantes. A rolagem é uma viagem contínua: entra no olho do pavão, atravessa a floresta, mergulha no lago, desce ao fundo do mar e sai voando. Tem os serviços, um celular 3D com trabalhos, os seis pôsteres, o passo a passo e um formulário que abre o WhatsApp.">
 <meta name="google-site-verification" content="xjBWezpNVQHgjs8KETXLhKt57n4X7jqyYO2AW2cvOwo">
 <link rel="canonical" href="https://cerqcreative-netizen.github.io/cerqcreative/">
 <meta property="og:type" content="website">
@@ -40,7 +40,10 @@
   <button class="abre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
 </header>
 
-<main>
+<main class="viagem">
+<div class="palco">
+<canvas id="mundo3d" aria-hidden="true"></canvas>
+<i class="regua" aria-hidden="true"></i>
 <section class="cena vista" id="inicio" data-cena>
   <div class="fundo" aria-hidden="true"><img src="assets/img/f-pav.webp" alt="" fetchpriority="high"></div>
   <p class="palavra" aria-hidden="true"><span>SEJA</span> <span>VISTA</span></p>
@@ -56,31 +59,32 @@
   </div>
 </section>
 
-<section class="cena foco" id="servicos" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-foco.webp" alt="" loading="lazy"></div>
-  <p class="palavra" aria-hidden="true">FOCO</p>
-  <div class="bicho"><img src="assets/img/martim.webp" srcset="assets/img/martim-m.webp 760w, assets/img/martim.webp 1300w" sizes="(max-width:860px) 92vw, 48vw" width="1300" height="1525" alt="Martim-pescador azul e laranja pousado em um tronco" loading="lazy"></div>
-  <div class="miolo">
-    <div class="vidro">
-      <p class="rotulo">01 · Planejamento</p>
-      <h2>Um mergulho. Um <b>alvo.</b></h2>
-      <p>Planejamento que mira antes de mergulhar.</p>
-      <ul class="itens"><li><h3>Marketing e estratégia</h3><p>Campanhas, posicionamento e linha editorial, com metas claras para cada mês.</p></li><li><h3>Consultoria para crescer</h3><p>Analisamos o seu perfil e mostramos o que mudar primeiro.</p></li></ul>
-    </div>
-  </div>
-</section>
 
-<section class="cena forma" id="forma" data-cena>
+<section class="cena forma" id="servicos" data-cena>
   <div class="fundo" aria-hidden="true"><img src="assets/img/f-forma.webp" alt="" loading="lazy"></div>
   <p class="palavra" aria-hidden="true">FORMA</p>
   <div class="bicho"><div class="asas"><div><img src="assets/img/borboleta.webp" srcset="assets/img/borboleta-m.webp 760w, assets/img/borboleta.webp 1700w" sizes="(max-width:860px) 114vw, 62vw" width="1700" height="1119" alt="Borboleta morpho de asas azuis abertas" loading="lazy"></div><div><img src="assets/img/borboleta.webp" srcset="assets/img/borboleta-m.webp 760w, assets/img/borboleta.webp 1700w" sizes="(max-width:860px) 114vw, 62vw" width="1700" height="1119" alt="" loading="lazy"></div></div></div>
   <img class="frente" src="assets/img/borra-borboleta.webp" alt="" loading="lazy">
   <div class="miolo">
     <div class="vidro">
-      <p class="rotulo">02 · Identidade</p>
+      <p class="rotulo">Identidade</p>
       <h2>Muda a forma. Fica a <b>essência.</b></h2>
       <p>Identidade visual, feed e site falando a mesma língua.</p>
       <ul class="itens"><li><h3>Design de pôsteres</h3><p>Pôsteres, posts, banners e flyers prontos para a tela ou para a gráfica.</p></li><li><h3>Criação de sites</h3><p>Rápidos no celular, com o cliente a um toque do seu WhatsApp.</p></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="cena foco" id="foco" data-cena>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/f-foco.webp" alt="" loading="lazy"></div>
+  <p class="palavra" aria-hidden="true">FOCO</p>
+  <div class="bicho"><img src="assets/img/martim.webp" srcset="assets/img/martim-m.webp 760w, assets/img/martim.webp 1300w" sizes="(max-width:860px) 92vw, 48vw" width="1300" height="1525" alt="Martim-pescador azul e laranja pousado em um tronco" loading="lazy"></div>
+  <div class="miolo">
+    <div class="vidro">
+      <p class="rotulo">Planejamento</p>
+      <h2>Um mergulho. Um <b>alvo.</b></h2>
+      <p>Planejamento que mira antes de mergulhar.</p>
+      <ul class="itens"><li><h3>Marketing e estratégia</h3><p>Campanhas, posicionamento e linha editorial, com metas claras para cada mês.</p></li><li><h3>Consultoria para crescer</h3><p>Analisamos o seu perfil e mostramos o que mudar primeiro.</p></li></ul>
     </div>
   </div>
 </section>
@@ -91,7 +95,7 @@
   <div class="bicho"><img src="assets/img/baleia.webp" srcset="assets/img/baleia-m.webp 571w, assets/img/baleia.webp 817w" sizes="(max-width:860px) 66vw, 34vw" width="817" height="1288" alt="Baleia jubarte subindo para a superfície" loading="lazy"></div>
   <div class="miolo">
     <div class="vidro">
-      <p class="rotulo">03 · Alcance</p>
+      <p class="rotulo">Alcance</p>
       <h2>Do Brasil para qualquer <b>oceano.</b></h2>
       <p>A Cerq atende marcas em qualquer lugar do mundo, com tudo combinado pelo WhatsApp.</p>
     </div>
@@ -105,7 +109,7 @@
   <img class="frente" src="assets/img/borra-agua.webp" alt="" loading="lazy">
   <div class="miolo">
     <div class="vidro">
-      <p class="rotulo">04 · Conteúdo</p>
+      <p class="rotulo">Conteúdo</p>
       <h2>Brilho próprio, até no fundo do <b>feed.</b></h2>
       <p>Pôsteres, Reels e Stories feitos para parar a rolagem.</p>
       <ul class="itens"><li><h3>Social media completo</h3><p>Stories, destaques, posts e calendário do seu perfil.</p></li><li><h3>Edição de reels</h3><p>Cortes, legendas, trilha e efeitos no ritmo certo.</p></li><li><h3>Fotos e gravação no local</h3><p>Vamos até a sua empresa gravar produtos, equipe e bastidores.</p></li></ul>
@@ -135,6 +139,11 @@
       <p class="mini">Arraste o celular para girar. Toque para trocar a tela.</p>
     </div>
   </div>
+  <div class="miolo galeria">
+    <p class="rotulo">Série Natureza</p>
+    <h2>O nosso feed, pôster por <b>pôster.</b></h2>
+    <p>Um bicho azul e uma palavra em cada um. A mesma luz e a mesma letra do primeiro ao último.</p>
+  </div>
   <div class="faixa" tabindex="0" role="region" aria-label="Pôsteres da Cerq Creative">
     <img src="assets/img/poster-1.webp" alt="Pôster Foco. Um mergulho. Um alvo." width="880" height="1100" loading="lazy">
     <img src="assets/img/poster-2.webp" alt="Pôster Forma. Muda a forma. Fica a essência." width="880" height="1100" loading="lazy">
@@ -148,7 +157,7 @@
 <section class="processo" id="processo" data-cena>
   <div class="fundo" aria-hidden="true"><img src="assets/img/f-proc.webp" alt="" loading="lazy"></div>
   <div class="miolo">
-    <h2>Do primeiro papo <b>ao resultado.</b></h2>
+    <h2 class="cabeca">Do primeiro papo <b>ao resultado.</b></h2>
     <ol class="vidro">
       <li><h3>Diagnóstico</h3><p>Entendemos sua empresa, seu público e onde você está hoje nas redes.</p></li>
       <li><h3>Estratégia</h3><p>Montamos o plano: objetivos, linha editorial e calendário de conteúdo.</p></li>
@@ -159,13 +168,17 @@
   </div>
 </section>
 
+<nav class="mapa" aria-label="Partes da página"><a href="#p0"><span>Início</span></a><a href="#p2.95"><span>Identidade</span></a><a href="#p5.4"><span>Planejamento</span></a><a href="#p9.1"><span>Alcance</span></a><a href="#p11.6"><span>Conteúdo</span></a><a href="#p13.5"><span>Trabalhos</span></a><a href="#p19.6"><span>Como funciona</span></a><a href="#contato"><span>Contato</span></a></nav>
+<p class="dica" aria-hidden="true">Role para entrar</p>
+</div>
+<div class="trilho" aria-hidden="true"></div>
 <section class="cena voo" id="contato" data-cena>
   <div class="fundo" aria-hidden="true"><img src="assets/img/f-voo.webp" alt="" loading="lazy"></div>
   <p class="palavra" aria-hidden="true">VOO</p>
   <div class="bicho"><img src="assets/img/arara.webp" srcset="assets/img/arara-m.webp 760w, assets/img/arara.webp 1407w" sizes="(max-width:860px) 108vw, 66vw" width="1407" height="758" alt="Arara-azul voando sobre o mar" loading="lazy"></div>
   <div class="miolo">
     <div class="vidro">
-      <p class="rotulo">06 · Convite</p>
+      <p class="rotulo">Convite</p>
       <h2>Vamos voar mais <b>alto?</b></h2>
       <p>Preencha e a conversa já abre no nosso WhatsApp com tudo escrito. Orçamento em 24h.</p>
       <dl>
