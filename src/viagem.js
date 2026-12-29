@@ -74,13 +74,16 @@ export function viagem(fazCelular) {
   function filme(nome, ordem, perto, tem = 1, fita = 1) {
     const un = { ...comum, t: u0(vazia), a: u0(0), tem: u0(tem), ar: u0(versao === 'm' ? 9 / 16 : 16 / 9), zoom: u0(1), luz: u0(1), corte: u0(0), furo: u0(-1), borra: u0(0), fita: u0(versao === 'm' ? fita : 0), foco: u0(new T.Vector2(.5, .5)), centro: u0(new T.Vector2(.5, .5)), desl: u0(new T.Vector2()) };
     const cor = plano(FILME, { ...un, so: u0(0) }, ordem), bicho = tem ? plano(FILME, { ...un, so: u0(1) }, ordem + 2) : null;
-    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.loop = nome !== 'foco'; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.src = VID + nome + '-' + versao + '.mp4';
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.loop = nome !== 'foco'; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.crossOrigin = 'anonymous';
+    /* baixa o arquivo inteiro (são pequenos): toca igual em qualquer servidor e repete sem pedir de novo */
+    const url = VID + nome + '-' + versao + '.mp4'; let pediu = false;
+    const baixa = () => { pediu = true; v.preload = 'auto'; fetch(url).then(q => q.ok ? q.blob() : Promise.reject()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = url; }); };
     const marca = (_, q) => { f.tempo = q.mediaTime; v.requestVideoFrameCallback(marca); }; if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(marca); else v.addEventListener('timeupdate', () => { f.tempo = v.currentTime; });
     let vt = null; const f = { nome, u: un, v, tempo: 0,
 
       poe(a, o = {}) { const on = a > .003; cor.visible = on; if (bicho) bicho.visible = on; un.a.value = a; if (!on) return f; un.zoom.value = o.zoom || 1; un.luz.value = o.luz ?? 1; un.corte.value = o.corte || 0; un.borra.value = o.borra || 0; un.foco.value.set(...(o.foco || [.5, .5])); un.centro.value.set(...(o.centro || o.foco || [.5, .5])); un.desl.value.set(o.dx || 0, o.dy || 0); return f; },
-      cuida() { const d = s < perto[0] ? perto[0] - s : s > perto[1] ? s - perto[1] : 0; if (d < 2.2 && v.preload === 'none') { v.preload = 'auto'; v.load(); }
-        if (d < .3 && rodando && !(nome === 'pav' && s > .95 && v.readyState > 2 && vt)) { if (v.paused && !v.ended && !f.pede) { f.pede = 1; v.play().then(() => { f.pede = 0; }, () => { setTimeout(() => { f.pede = 0; }, 1500); }); } } else if (!v.paused) v.pause();
+      cuida() { const d = s < perto[0] ? perto[0] - s : s > perto[1] ? s - perto[1] : 0; if (d < 2.2 && !pediu) baixa();
+        if (d < .3 && rodando && !(nome === 'pav' && s > .95 && v.readyState > 2 && vt)) { if (v.src && v.paused && !v.ended && !f.pede) { f.pede = 1; v.play().then(() => { f.pede = 0; }, () => { setTimeout(() => { f.pede = 0; }, 1500); }); } } else if (!v.paused) v.pause();
         if (!vt && v.readyState > 2 && v.currentTime > 0) { vt = new T.VideoTexture(v); vt.colorSpace = T.NoColorSpace; vt.generateMipmaps = false; vt.minFilter = T.LinearFilter; un.t.value = vt; } } };
     cor.visible = false; if (bicho) bicho.visible = false; filmes.push(f); return f;
   }
