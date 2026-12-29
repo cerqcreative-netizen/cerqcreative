@@ -68,10 +68,13 @@ function anel(raio, esp, abertura, prof) {
 
 /* estrela de 4 pontas, gordinha no meio e fina nas pontas */
 function brilho4(R, alt) {
-  const k = R * 0.09, N = 24, A = 14, borda = [];
+  const k = R * 0.09, N = 32, A = 18, borda = [];
   const pt = [[0, R], [R, 0], [0, -R], [-R, 0]], ct = [[k, k], [k, -k], [-k, -k], [-k, k]];
   for (let q = 0; q < 4; q++) for (let i = 0; i < N; i++) {
-    const t = i / N, a = pt[q], b = ct[q], c = pt[(q + 1) % 4], f = j => (1 - t) ** 2 * a[j] + 2 * t * (1 - t) * b[j] + t * t * c[j];
+    const a = pt[q], b = ct[q], c = pt[(q + 1) % 4]; let t = 0.5, lo = 0, hi = 1;
+    const f = j => (1 - t) ** 2 * a[j] + 2 * t * (1 - t) * b[j] + t * t * c[j];
+    /* pontos em ângulos iguais: triângulo fino demais na ponta vira pontinho escuro */
+    for (let n = 0; n < 24; n++) { t = (lo + hi) / 2; const dA = f(0) * a[0] + f(1) * a[1], dC = f(0) * c[0] + f(1) * c[1]; Math.atan2(dC, dA) < (i + 0.5) / N * Math.PI / 2 ? lo = t : hi = t; }
     borda.push([f(0), f(1)]);
   }
   const M = borda.length, v = [], ix = [];
@@ -92,10 +95,10 @@ function brilho4(R, alt) {
 function logo3d(canvas) {
   const p = palco(canvas, 28, 8.6), u = 1 / 62, g = new T.Group(); p.cena.add(g);
   const mat = (cor, o) => new T.MeshPhysicalMaterial({ color: cor, roughness: 0.24, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, ...o });
-  const m1 = mat(0xffffff), m2 = mat(0x8fa6ff, { metalness: 0.35 }), m3 = mat(GELO, { emissive: CEU, emissiveIntensity: 0.5 });
+  const m1 = mat(0xffffff), m2 = mat(0x8fa6ff, { metalness: 0.35 }), m3 = mat(GELO, { emissive: CEU, emissiveIntensity: 0.5, side: T.DoubleSide });
   const c1 = new T.Mesh(anel(89 * u, 38 * u, 0.926, 0.5), m1);
   const c2 = new T.Mesh(anel(44 * u, 15 * u, 0.93, 0.3), m2); c2.position.z = 0.22;
-  const estrela = new T.Mesh(brilho4(54 * u, 0.3), m3);
+  const estrela = new T.Mesh(brilho4(61 * u, 0.3), m3);
   estrela.position.set(65 * u, 0, 0.62);
   g.add(c1, c2, estrela);
   const pontos = [[105, 72, 10], [117, -60, 6.5], [85, -88, 4.5]].map(([x, y, r], i) => {
@@ -159,7 +162,7 @@ function celular3d(canvas) {
   });
   const mb = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 1 }), marca = new T.Group(), v = 1 / 260;
   marca.add(new T.Mesh(anel(89 * v, 38 * v, 0.926, 0.012), mb), new T.Mesh(anel(44 * v, 15 * v, 0.93, 0.012), new T.MeshPhysicalMaterial({ color: 0x9aacff, roughness: 0.3 })));
-  const est = new T.Mesh(brilho4(54 * v, 0.02), mb); est.position.x = 65 * v; marca.add(est);
+  const est = new T.Mesh(brilho4(61 * v, 0.02), mb); est.position.x = 65 * v; marca.add(est);
   marca.rotation.y = Math.PI; marca.position.z = -P / 2 - 0.06; g.add(marca);
   const sol = new T.DirectionalLight(0xffffff, 1.4); sol.position.set(-3, 4, 6); p.cena.add(sol);
 
