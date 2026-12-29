@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050C2A">
 <title>Cerq Creative | Social media, design, vídeo e sites</title>
 <meta name="description" content="A Cerq Creative cuida das redes da sua empresa: social media, design de pôsteres, edição de reels, gravação, estratégia e criação de sites. Orçamento em 24h pelo WhatsApp.">
-<meta name="claude:search" content="Site da Cerq Creative, agência de social media, design, vídeo e criação de sites, no visual da Série Natureza: pavão, martim-pescador, borboleta, água-viva, baleia e arara azuis sobre palavras gigantes. A rolagem é uma viagem contínua: entra no olho do pavão, atravessa a floresta, mergulha no lago, desce ao fundo do mar e sai voando. Tem os serviços, um celular 3D com trabalhos, os seis pôsteres, o passo a passo e um formulário que abre o WhatsApp.">
+<meta name="claude:search" content="Site da Cerq Creative, agência de social media, design, vídeo e criação de sites, no visual da Série Natureza. A rolagem é uma viagem contínua por filmagens reais de animais: entra no olho do pavão, passa pela borboleta morpho e pelo martim-pescador, mergulha com um cachalote, desce até as águas-vivas, sobe com a jubarte e sai voando com uma gaivota. Tem os serviços, um celular 3D com trabalhos, os seis pôsteres, o passo a passo e um formulário que abre o WhatsApp.">
 <meta name="google-site-verification" content="xjBWezpNVQHgjs8KETXLhKt57n4X7jqyYO2AW2cvOwo">
 <link rel="canonical" href="https://cerqcreative-netizen.github.io/cerqcreative/">
 <meta property="og:type" content="website">
@@ -18,7 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/f-pav.webp" as="image">
+<link rel="preload" href="assets/img/filme/pav-d.webp" as="image" crossorigin media="(min-aspect-ratio:85/100)">
+<link rel="preload" href="assets/img/filme/pav-m.webp" as="image" crossorigin media="(max-aspect-ratio:85/100)">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/js/cena.js" defer></script>
 <script src="assets/js/site.js" defer></script>
@@ -45,9 +46,9 @@
 <canvas id="mundo3d" aria-hidden="true"></canvas>
 <i class="regua" aria-hidden="true"></i>
 <section class="cena vista" id="inicio" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-pav.webp" alt="" fetchpriority="high"></div>
+  <div class="fundo" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/img/cena/pav-m.webp"><img src="assets/img/cena/pav-d.webp" width="1600" height="900" alt="" fetchpriority="high"></picture></div>
   <p class="palavra" aria-hidden="true"><span>SEJA</span> <span>VISTA</span></p>
-  <div class="bicho"><img src="assets/img/pavao.webp" srcset="assets/img/pavao-m.webp 760w, assets/img/pavao.webp 1600w" sizes="(max-width:860px) 118vw, 62vw" width="1600" height="1559" alt="Pavão azul visto de perfil" fetchpriority="high"></div>
+  <div class="bicho"><picture><source media="(max-width:860px)" srcset="assets/img/cena/pav-r-m.webp"><img src="assets/img/cena/pav-r-d.webp" width="1600" height="900" alt="Pavão azul de perfil" fetchpriority="high"></picture></div>
   <div class="miolo">
     <div class="vidro" id="chamada">
       <p class="rotulo">Social media, design, vídeo e sites</p>
@@ -61,10 +62,9 @@
 
 
 <section class="cena forma" id="servicos" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-forma.webp" alt="" loading="lazy"></div>
+  <div class="fundo" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/img/cena/forma-m.webp"><img src="assets/img/cena/forma-d.webp" width="1600" height="900" alt="" loading="lazy"></picture></div>
   <p class="palavra" aria-hidden="true">FORMA</p>
-  <div class="bicho"><div class="asas"><div><img src="assets/img/borboleta.webp" srcset="assets/img/borboleta-m.webp 760w, assets/img/borboleta.webp 1700w" sizes="(max-width:860px) 114vw, 62vw" width="1700" height="1119" alt="Borboleta morpho de asas azuis abertas" loading="lazy"></div><div><img src="assets/img/borboleta.webp" srcset="assets/img/borboleta-m.webp 760w, assets/img/borboleta.webp 1700w" sizes="(max-width:860px) 114vw, 62vw" width="1700" height="1119" alt="" loading="lazy"></div></div></div>
-  <img class="frente" src="assets/img/borra-borboleta.webp" alt="" loading="lazy">
+  <div class="bicho"><picture><source media="(max-width:860px)" srcset="assets/img/cena/forma-r-m.webp"><img src="assets/img/cena/forma-r-d.webp" width="1600" height="900" alt="Borboleta morpho azul pousada em uma folha" loading="lazy"></picture></div>
   <div class="miolo">
     <div class="vidro">
       <p class="rotulo">Identidade</p>
@@ -76,9 +76,9 @@
 </section>
 
 <section class="cena foco" id="foco" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-foco.webp" alt="" loading="lazy"></div>
+  <div class="fundo" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/img/cena/foco-m.webp"><img src="assets/img/cena/foco-d.webp" width="1600" height="900" alt="" loading="lazy"></picture></div>
   <p class="palavra" aria-hidden="true">FOCO</p>
-  <div class="bicho"><img src="assets/img/martim.webp" srcset="assets/img/martim-m.webp 760w, assets/img/martim.webp 1300w" sizes="(max-width:860px) 92vw, 48vw" width="1300" height="1525" alt="Martim-pescador azul e laranja pousado em um tronco" loading="lazy"></div>
+  <div class="bicho"><picture><source media="(max-width:860px)" srcset="assets/img/cena/foco-r-m.webp"><img src="assets/img/cena/foco-r-d.webp" width="1600" height="900" alt="Martim-pescador azul e laranja pousado em um tronco" loading="lazy"></picture></div>
   <div class="miolo">
     <div class="vidro">
       <p class="rotulo">Planejamento</p>
@@ -90,9 +90,9 @@
 </section>
 
 <section class="cena mundo" id="mundo" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-mundo.webp" alt="" loading="lazy"></div>
+  <div class="fundo" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/img/cena/mundo-m.webp"><img src="assets/img/cena/mundo-d.webp" width="1600" height="900" alt="" loading="lazy"></picture></div>
   <p class="palavra" aria-hidden="true">MUNDO</p>
-  <div class="bicho"><img src="assets/img/baleia.webp" srcset="assets/img/baleia-m.webp 571w, assets/img/baleia.webp 817w" sizes="(max-width:860px) 66vw, 34vw" width="817" height="1288" alt="Baleia jubarte subindo para a superfície" loading="lazy"></div>
+  <div class="bicho"><picture><source media="(max-width:860px)" srcset="assets/img/cena/mundo-r-m.webp"><img src="assets/img/cena/mundo-r-d.webp" width="1600" height="900" alt="Cachalote e mergulhador no mar azul" loading="lazy"></picture></div>
   <div class="miolo">
     <div class="vidro">
       <p class="rotulo">Alcance</p>
@@ -103,10 +103,9 @@
 </section>
 
 <section class="cena luz" id="luz-cena" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-luz.webp" alt="" loading="lazy"></div>
+  <div class="fundo" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/img/cena/luz-m.webp"><img src="assets/img/cena/luz-d.webp" width="1600" height="900" alt="" loading="lazy"></picture></div>
   <p class="palavra" aria-hidden="true">LUZ</p>
-  <div class="bicho"><img src="assets/img/agua-viva.webp" srcset="assets/img/agua-viva-m.webp 608w, assets/img/agua-viva.webp 842w" sizes="(max-width:860px) 68vw, 36vw" width="842" height="1247" alt="Água-viva azul que acende no fundo do mar" loading="lazy"></div>
-  <img class="frente" src="assets/img/borra-agua.webp" alt="" loading="lazy">
+  <div class="bicho"><picture><source media="(max-width:860px)" srcset="assets/img/cena/luz-r-m.webp"><img src="assets/img/cena/luz-r-d.webp" width="1600" height="900" alt="Água-viva azul acesa no fundo do mar" loading="lazy"></picture></div>
   <div class="miolo">
     <div class="vidro">
       <p class="rotulo">Conteúdo</p>
@@ -155,7 +154,7 @@
 </section>
 
 <section class="processo" id="processo" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-proc.webp" alt="" loading="lazy"></div>
+  <div class="fundo" aria-hidden="true"><img src="assets/img/cena/sobe-d.webp" alt="" loading="lazy"></div>
   <div class="miolo">
     <h2 class="cabeca">Do primeiro papo <b>ao resultado.</b></h2>
     <ol class="vidro">
@@ -173,9 +172,9 @@
 </div>
 <div class="trilho" aria-hidden="true"></div>
 <section class="cena voo" id="contato" data-cena>
-  <div class="fundo" aria-hidden="true"><img src="assets/img/f-voo.webp" alt="" loading="lazy"></div>
+  <div class="fundo" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/img/cena/voo-m.webp"><img src="assets/img/cena/voo-d.webp" width="1600" height="900" alt="" loading="lazy"></picture></div>
   <p class="palavra" aria-hidden="true">VOO</p>
-  <div class="bicho"><img src="assets/img/arara.webp" srcset="assets/img/arara-m.webp 760w, assets/img/arara.webp 1407w" sizes="(max-width:860px) 108vw, 66vw" width="1407" height="758" alt="Arara-azul voando sobre o mar" loading="lazy"></div>
+  <div class="bicho"><picture><source media="(max-width:860px)" srcset="assets/img/cena/voo-r-m.webp"><img src="assets/img/cena/voo-r-d.webp" width="1600" height="900" alt="Gaivota voando no céu azul" loading="lazy"></picture></div>
   <div class="miolo">
     <div class="vidro">
       <p class="rotulo">Convite</p>
